@@ -1,0 +1,11 @@
+import React from 'react';
+import { shallow } from 'enzyme';
+import Icon from '#web-components/assets/icons/mail.svg?react';
+import EmailIcon from '../EmailIcon';
+
+describe('EmailIcon', () => {
+  it('should render icon', () => {
+    const wrapper = shallow(<EmailIcon />);
+    expect(wrapper.find(Icon)).toBeTruthy();
+  });
+});

@@ -1,0 +1,15 @@
+import React from 'react';
+import { shallow } from 'enzyme';
+import MuiChip from '@material-ui/core/Chip';
+import Chip from '../Chip';
+
+describe('Chip', () => {
+  const props = {
+    label: 'Label',
+  };
+
+  it('should render FormControlLabel component', () => {
+    const wrapper = shallow(<Chip {...props} />);
+    expect(wrapper.find(MuiChip).exists()).toBeTruthy();
+  });
+});

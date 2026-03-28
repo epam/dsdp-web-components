@@ -1,0 +1,11 @@
+import React from 'react';
+import { shallow } from 'enzyme';
+import Icon from '#web-components/assets/icons/openFullScreen.svg?react';
+import OpenFullScreenIcon from '../OpenFullScreenIcon';
+
+describe('OpenFullScreenIcon', () => {
+  it('should render icon', () => {
+    const wrapper = shallow(<OpenFullScreenIcon />);
+    expect(wrapper.find(Icon)).toBeTruthy();
+  });
+});

@@ -1,0 +1,21 @@
+{
+  "compilerOptions": {
+    "typeRoots": ["node_modules/@types"],
+    "composite": false,
+    "declaration": true,
+    "rootDir": "src",
+    "declarationDir": "dist",
+    "baseUrl": "src",
+    "outDir": "dist",
+    "sourceMap": true,
+    "noEmit": false,
+    "target": "es2015",
+    "module": "es2015",
+    "moduleResolution": "node",
+    "lib": ["es2015", "dom"],
+    "skipLibCheck": true
+  },
+  "include": [
+    "src/styles/themes/*.ts"
+  ],
+}

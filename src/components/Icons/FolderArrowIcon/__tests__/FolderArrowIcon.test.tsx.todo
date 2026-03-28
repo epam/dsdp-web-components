@@ -1,0 +1,11 @@
+import React from 'react';
+import { shallow } from 'enzyme';
+import Icon from '#web-components/assets/icons/folderArrow.svg?react';
+import FolderArrowIcon from '../FolderArrowIcon';
+
+describe('FolderArrowIcon', () => {
+  it('should render icon', () => {
+    const wrapper = shallow(<FolderArrowIcon />);
+    expect(wrapper.find(Icon)).toBeTruthy();
+  });
+});

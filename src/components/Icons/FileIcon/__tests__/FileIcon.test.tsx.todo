@@ -1,0 +1,12 @@
+import React from 'react';
+import { shallow } from 'enzyme';
+import Typography from '#web-components/components/Typography';
+import FileIcon from '../FileIcon';
+
+describe('FolderIcon', () => {
+  it('should render span', () => {
+    const wrapper = shallow(<FileIcon />);
+    expect(wrapper.find(Typography).length).toEqual(1);
+    expect(wrapper.find(Typography).prop('children')).toBe('📄');
+  });
+});

@@ -1,0 +1,11 @@
+import React from 'react';
+import { shallow } from 'enzyme';
+import Icon from '#web-components/assets/icons/grid.svg?react';
+import GridIcon from '../GridIcon';
+
+describe('FolderArrowIcon', () => {
+  it('should render icon', () => {
+    const wrapper = shallow(<GridIcon />);
+    expect(wrapper.find(Icon)).toBeTruthy();
+  });
+});

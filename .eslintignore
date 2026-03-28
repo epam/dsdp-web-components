@@ -1,0 +1,4 @@
+/node_modules
+.storybook
+__mocks__
+vi.config.js

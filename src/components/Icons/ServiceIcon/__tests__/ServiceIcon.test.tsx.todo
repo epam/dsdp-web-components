@@ -1,0 +1,12 @@
+import React from 'react';
+import { shallow } from 'enzyme';
+import ServiceIcon from '../ServiceIcon';
+import EmojiIcon from '../../EmojiIcon';
+
+describe('ServiceIcon', () => {
+  it('should render span', () => {
+    const wrapper = shallow(<ServiceIcon />);
+    expect(wrapper.find(EmojiIcon).length).toEqual(1);
+    expect(wrapper.find(EmojiIcon).prop('children')).toBe('🛠️');
+  });
+});

@@ -1,0 +1,45 @@
+import React from 'react';
+import { shallow } from 'enzyme';
+import { Grid as MuiGrid, useTheme } from '@material-ui/core';
+import { getGridClassName } from '#web-components/utils/common';
+import Grid from '../Grid';
+
+const GridTest = (Grid as any);
+
+const themeMock = {
+  breakpoints: {
+    values: {
+      desktopL: 42,
+    },
+  },
+};
+
+const useThemeMock = (useTheme as vi.Mock);
+
+vi.mock('@material-ui/core', () => {
+  const mui = vi.requireActual('@material-ui/core');
+  return {
+    ...mui,
+    useTheme: vi.fn(),
+  };
+});
+
+describe('Grid component', () => {
+  it('should render MuiGrid', () => {
+    useThemeMock.mockReturnValue(themeMock);
+    const wrapper = shallow(<Grid />);
+    expect(wrapper.find(MuiGrid).exists()).toBeTruthy();
+  });
+  it('should add classes based on props', () => {
+    useThemeMock.mockReturnValue(themeMock);
+    const wrapper = shallow(<GridTest item desktopL={12} />);
+    const { className } = wrapper.find(MuiGrid).props();
+    expect(className).toBe(getGridClassName('desktopL', 12));
+  });
+  it('MuiGrid should not contain props with breakpoint names', () => {
+    useThemeMock.mockReturnValue(themeMock);
+    const wrapper = shallow(<GridTest item desktopL={12} />);
+    const props = wrapper.find(MuiGrid).props();
+    expect(Object.keys(props)).not.toContain('desktopL');
+  });
+});

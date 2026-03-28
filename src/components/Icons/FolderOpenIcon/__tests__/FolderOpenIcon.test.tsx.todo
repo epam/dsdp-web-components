@@ -1,0 +1,11 @@
+import React from 'react';
+import { shallow } from 'enzyme';
+import Icon from '#web-components/assets/icons/folderOpen.svg?react';
+import FolderOpenIcon from '../FolderOpenIcon';
+
+describe('FolderOpenIcon', () => {
+  it('should render icon', () => {
+    const wrapper = shallow(<FolderOpenIcon />);
+    expect(wrapper.find(Icon)).toBeTruthy();
+  });
+});
