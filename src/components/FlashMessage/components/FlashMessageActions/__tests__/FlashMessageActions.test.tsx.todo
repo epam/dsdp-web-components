@@ -1,0 +1,59 @@
+import React from 'react';
+import { shallow } from 'enzyme';
+import { useMediaQuery } from '@material-ui/core';
+import IconButton from '#web-components/components/IconButton';
+import Button from '#web-components/components/Button/Button';
+import FlashMessageActions from '../FlashMessageActions';
+
+const useMediaQueryMock = vi.mocked(useMediaQuery);
+
+describe('FlashMessageActions', () => {
+  const props: any = {
+    hasButton: true,
+    buttonHandler: vi.fn(),
+    buttonTitle: 'button title',
+    onClose: vi.fn(),
+  };
+
+  describe('if media higher than tabletL', () => {
+    beforeEach(() => {
+      useMediaQueryMock.mockImplementation(() => false);
+    });
+    it('should return null', () => {
+      const wrapper = shallow(<FlashMessageActions {...props} onClose={undefined} />);
+      expect(wrapper.isEmptyRender()).toBe(true);
+    });
+
+    it('should return IconButton', () => {
+      const wrapper = shallow(<FlashMessageActions {...props} />);
+      expect(wrapper.find(IconButton).exists()).toBeTruthy();
+    });
+  });
+
+  describe('if media less than tabletL', () => {
+    beforeEach(() => {
+      useMediaQueryMock.mockImplementation(() => true);
+    });
+    it('should return IconButton and Button', () => {
+      const wrapper = shallow(<FlashMessageActions {...props} />);
+      expect(wrapper.find(IconButton).exists()).toBeTruthy();
+      expect(wrapper.find(Button).exists()).toBeTruthy();
+    });
+    it('should return only IconButton', () => {
+      const wrapper = shallow(<FlashMessageActions {...props} hasButton={false} />);
+      expect(wrapper.find(IconButton).exists()).toBeTruthy();
+      expect(wrapper.find(Button).exists()).not.toBeTruthy();
+    });
+    it('should return only Button', () => {
+      const wrapper = shallow(<FlashMessageActions {...props} onClose={undefined} />);
+      expect(wrapper.find(IconButton).exists()).not.toBeTruthy();
+      expect(wrapper.find(Button).exists()).toBeTruthy();
+    });
+    it('should return React Fragment', () => {
+      const wrapper = shallow(<FlashMessageActions {...props} onClose={undefined} hasButton={false} />);
+      expect(wrapper.find(IconButton).exists()).not.toBeTruthy();
+      expect(wrapper.find(Button).exists()).not.toBeTruthy();
+      expect(wrapper.children().length).toBe(0);
+    });
+  });
+});

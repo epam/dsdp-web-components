@@ -1,0 +1,10 @@
+import React from 'react';
+import { shallow } from 'enzyme';
+import EditOutlinedIcon from '../EditOutlinedIcon';
+
+describe('EditOutlinedIcon', () => {
+  it('should be defined', () => {
+    const wrapper = shallow(<EditOutlinedIcon />);
+    expect(wrapper).toBeDefined();
+  });
+});

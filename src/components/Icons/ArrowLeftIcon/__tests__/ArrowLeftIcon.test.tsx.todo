@@ -1,0 +1,11 @@
+import React from 'react';
+import { shallow } from 'enzyme';
+import Icon from '#web-components/assets/icons/arrowLeft.svg?react';
+import ArrowLeftIcon from '../ArrowLeftIcon';
+
+describe('ArrowLeftIcon', () => {
+  it('should render icon', () => {
+    const wrapper = shallow(<ArrowLeftIcon />);
+    expect(wrapper.find(Icon)).toBeTruthy();
+  });
+});

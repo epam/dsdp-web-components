@@ -1,0 +1,12 @@
+import React from 'react';
+import { shallow } from 'enzyme';
+import EmojiIcon from '#web-components/components/Icons/EmojiIcon';
+import NotificationWarningIcon from '../NotificationWarningIcon';
+
+describe('NotificationWarningIcon', () => {
+  it('should render span', () => {
+    const wrapper = shallow(<NotificationWarningIcon />);
+    expect(wrapper.find(EmojiIcon).length).toEqual(1);
+    expect(wrapper.find(EmojiIcon).contains('⚠️')).toBeTruthy();
+  });
+});

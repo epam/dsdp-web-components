@@ -1,0 +1,29 @@
+{
+  "extends": "./tsconfig.paths.json",
+  "compilerOptions": {
+    "composite": true,
+    "declaration": true,
+    "rootDir": "src",
+    "declarationDir": "dist",
+    "baseUrl": "src",
+    "outDir": "dist",
+    "sourceMap": true,
+    "noEmit": false,
+    "strictPropertyInitialization": false,
+    "resolveJsonModule": true,
+  },
+  "include": [
+    "src",
+    "src/components/GroupedTable/localization/*.json",
+    "src/components/Form/formioComponents/**/storybook/*.json",
+    "src/**/fixtures/*.json"
+  ],
+  "exclude": [
+    "node_modules",
+    "dist",
+    "storybook-static",
+    "rollup.config.js",
+    "src/setupTests.ts",
+    "../shared/src/utils/testUtils.tsx"
+  ]
+}

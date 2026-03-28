@@ -1,0 +1,13 @@
+import React from 'react';
+import { shallow } from 'enzyme';
+import { Button } from '@material-ui/core';
+import MuiTooltip from '@material-ui/core/Tooltip';
+import Tooltip from '../Tooltip';
+
+describe('Tooltip', () => {
+  it('should render component Tooltip', () => {
+    const wrapper = shallow(<Tooltip title="title"><Button>Component with tooltip</Button></Tooltip>);
+    expect(wrapper.find(MuiTooltip).exists()).toBeTruthy();
+    expect(wrapper.find(Button).exists()).toBeTruthy();
+  });
+});

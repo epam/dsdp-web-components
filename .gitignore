@@ -1,0 +1,8 @@
+# storybook
+/storybook-static
+node_modules
+dist
+tsconfig.tsbuildinfo
+coverage
+
+*storybook.log

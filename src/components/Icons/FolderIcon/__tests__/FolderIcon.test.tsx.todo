@@ -1,0 +1,13 @@
+import React from 'react';
+import { shallow } from 'enzyme';
+import EmojiIcon from '#web-components/components/Icons/EmojiIcon';
+
+import FolderIcon from '../FolderIcon';
+
+describe('FolderIcon', () => {
+  it('should render span', () => {
+    const wrapper = shallow(<FolderIcon />);
+    expect(wrapper.find(EmojiIcon).length).toEqual(1);
+    expect(wrapper.find(EmojiIcon).contains('📂')).toBeTruthy();
+  });
+});
