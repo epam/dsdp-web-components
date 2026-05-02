@@ -107,7 +107,7 @@
     "reapop": "3.0.4",
     "rxjs": "7.5.4",
     "typescript": "5.8.3",
-    "uuid": "8.3.2"
+    "uuid": "14.0.0"
   },
   "devDependencies": {
     "@babel/core": "7.17.5",
