@@ -1,5 +1,6 @@
 import React from 'react';
 import { StoryFn, Meta } from '@storybook/react-vite';
+import InlineButton from '#web-components/components/InlineButton';
 import NotificationItem, { Props } from '../NotificationItem';
 
 export default {
@@ -29,3 +30,13 @@ const Template: StoryFn<Props> = (args) => (
 );
 
 export const Default = Template.bind({});
+
+export const WithActions = Template.bind({});
+WithActions.args = {
+  actions: (
+    <>
+      <InlineButton size="medium" onLinkClick={() => null}>Approve</InlineButton>
+      <InlineButton size="medium" onLinkClick={() => null}>Reject</InlineButton>
+    </>
+  ),
+};

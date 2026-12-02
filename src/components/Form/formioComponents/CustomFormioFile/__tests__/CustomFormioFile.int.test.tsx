@@ -206,7 +206,11 @@ describe('CustomFormioFile', () => {
     });
     expect(clickSpy).toHaveBeenCalled();
     const link = store.createdLinks.pop()!;
-    expect(link.getAttribute('href')).toBe('/u');
+    // previewEnabled is not set on the component, so the download is forced to
+    // an attachment disposition (relative urls are resolved against the origin).
+    const href = new URL(link.getAttribute('href')!, window.location.origin);
+    expect(href.pathname).toBe('/u');
+    expect(href.searchParams.get('disposition')).toBe('attachment');
     expect(link.getAttribute('download')).toBe('N');
     expect(link.getAttribute('type')).toBe('T');
 

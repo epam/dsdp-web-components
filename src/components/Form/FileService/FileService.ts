@@ -48,7 +48,10 @@ export default class FileService {
     groupId: any,
     uploadStartCallback: any,
     abortCallback: ((arg: any) => void) | undefined,
+    compressionOptions: { imageMaxWidth?: number; imageMaxHeight?: number; compressionQuality?: number; } = {},
+    applicationId?: string,
   ) {
+    const preparedCompressionOptions = Object.fromEntries(Object.entries(compressionOptions).filter(([_, value]) => !!value));
 
     const displayAsImage = () => {
       // code was copied from formio, source: formio.js\src\providers\storage\base64.js
@@ -87,10 +90,12 @@ export default class FileService {
           [fileKey]: file,
           fileName,
           dir,
+          ...preparedCompressionOptions,
         },
         options,
         progressCallback,
         abortCallback,
+        applicationId,
       )
         .then((response: { data: { baseUrl?: any; project?: any; form?: any; }; url: any; }) => {
         // Store the project and form url along with the metadata.
@@ -159,6 +164,7 @@ export default class FileService {
     options?: Record<string, unknown>,
     progressCallback?: ((this: XMLHttpRequest, ev: ProgressEvent<EventTarget>) => any) | null,
     abortCallback?: (arg: any) => void,
+    applicationId?: string,
   ): any {
     return new Promise((resolve, reject) => {
       const xhr = new XMLHttpRequest() as any;
@@ -204,6 +210,9 @@ export default class FileService {
           case xhr.status === 404:
             reject(this.i18n.t('taskCompleted'));
             break;
+          case xhr.status === 429:
+            reject(this.i18n.t('errors:rateLimit.description'));
+            break;
           case xhr.status === 422 || xhr.status === 415:
             reject(respData?.messageKey
               ? this.i18n.t(respData.messageKey, respData?.messageParameters)
@@ -245,6 +254,9 @@ export default class FileService {
         xhr.setRequestHeader('Content-Type', 'application/json');
       }
       xhr.setRequestHeader('Accept-Language', this.i18n.language);
+      if (applicationId) {
+        xhr.setRequestHeader('Application-Id', applicationId);
+      }
 
       // Overrides previous request props
       if (options) {
@@ -263,7 +275,9 @@ export default class FileService {
   }
 
   private setCookieAndXhrHeader(xhr: any) {
-    Cookies.set(CSRF_TOKEN, uuidv4());
+    if (!Cookies.get(CSRF_TOKEN)) {
+      Cookies.set(CSRF_TOKEN, uuidv4());
+    }
     xhr.setRequestHeader(`X-${CSRF_TOKEN}`, Cookies.get(CSRF_TOKEN));
   }
 }

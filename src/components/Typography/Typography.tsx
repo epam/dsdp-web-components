@@ -13,6 +13,8 @@ export type TypographyProps = Pick<MuiTypographyProps, 'children' | 'className' 
   component?: React.ElementType;
   'data-xpath'?: string;
   color?: keyof Theme['colors']['text'];
+  href?: string | undefined
+  title?: string | undefined
 };
 
 const useStyles = makeStyles(styles, { name: 'Typography' });
@@ -26,9 +28,11 @@ const componentMapping = (variant: TypographyProps['variant']): React.ElementTyp
     case 'h5': return 'h5';
     case 'h6': return 'h6';
     case 'h7': return 'p';
-    case 'h4Landing': return 'h4';
-    case 'h3Landing': return 'h3';
+    case 'h1Landing': return 'h1';
     case 'h2Landing': return 'h2';
+    case 'h3Landing': return 'h3';
+    case 'h4Landing': return 'h4';
+    case 'h5Landing': return 'h5';
 
     default: return 'p';
   }
@@ -38,6 +42,8 @@ export default function Typography({
   children, variant, className, gutterBottom, align, component, color,
   halfOpacity = false,
   'data-xpath': dataXpath,
+  href,
+  title,
 }: TypographyProps) {
   const {
     halfOpacity: hOpacity, root, mb1, ...classes
@@ -52,6 +58,7 @@ export default function Typography({
       classes={{
         gutterBottom: mb1,
       }}
+      {...component === 'a' && { href, title }}
     >
       {children}
     </MuiTypography>

@@ -1,6 +1,6 @@
 import React from 'react';
 import NumberFormat from 'react-number-format';
-import { THOUSANDS_SEPARATOR, DECIMAL_SEPARATOR } from '../../Form/constants';
+import { THOUSANDS_SEPARATOR, DECIMAL_SEPARATOR } from '../../Form/inputConstants';
 
 interface NumberFormatCustomProps {
   inputRef: (instance: string | null) => void;

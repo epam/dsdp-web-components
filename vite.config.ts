@@ -1,12 +1,11 @@
 import {coverageConfigDefaults, defineConfig} from 'vitest/config';
 
 import react from '@vitejs/plugin-react';
-import tsconfigPaths from 'vite-tsconfig-paths';
 import svgr from 'vite-plugin-svgr';
 import {resolve} from 'path';
 
 export default defineConfig({
-  plugins: [react(), tsconfigPaths(), svgr()],
+  plugins: [react(), svgr()],
   build: {
     outDir: 'build', // CRA's default build output
   },
@@ -15,7 +14,7 @@ export default defineConfig({
   },
   test: {
     globals: true,
-    environment: 'jsdom',
+    environment: 'happy-dom',
     setupFiles: './src/setupTests.jsx',
     server: {
       deps: {
@@ -28,11 +27,14 @@ export default defineConfig({
       },
     },
     coverage: {
+      all: true,
+      include: ['src/**/*.{ts,tsx}'],
       exclude: ['**/build/**', '**/storybook/**', '*.stories.tsx', '**/*.styles.ts', ...coverageConfigDefaults.exclude],
       reporter: ['lcovonly', 'text-summary']
     }
   },
   resolve: {
+    tsconfigPaths: true,
     // This is still important for monorepos
     dedupe: ['react', 'react-dom'],
     alias: {

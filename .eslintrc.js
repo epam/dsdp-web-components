@@ -9,7 +9,7 @@ const mainConfig = {
     ...builders.baseIgnorePatterns(),
     'dist',
     'storybook-static',
-    'setupTests.ts',
+    'src/setupTests.jsx',
     'FileService.ts',
   ],
 

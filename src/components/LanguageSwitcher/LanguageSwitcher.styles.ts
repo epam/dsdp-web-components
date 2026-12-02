@@ -65,8 +65,14 @@ const styles = ({ spacing, colors, breakpoints }: Theme) => createStyles({
   menuItem: {
     display: 'grid',
     gridTemplateColumns: '1fr 24px',
-    gridColumnGap: spacing(1),
+    gridColumnGap: spacing(5),
     alignItems: 'center',
+    '& > svg': {
+      justifySelf: 'end',
+    },
+  },
+  menuItemValue: {
+    paddingRight: 0,
   },
 });
 export default styles;

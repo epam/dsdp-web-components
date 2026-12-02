@@ -92,6 +92,37 @@ export interface ThemeColors {
         fill: string,
       },
     },
+    publicHeaderLink: {
+      enabled: {
+        name: string,
+      },
+      pressed?: {
+        name: string,
+      },
+      selected: {
+        fill: string,
+        name: string,
+      },
+      hovered: {
+        fill: string,
+        name: string,
+      },
+    },
+    publicMobileLink: {
+      corner: number,
+      enabled: {
+        fill: string,
+        name: string,
+      },
+      selected: {
+        fill: string,
+        name: string,
+      },
+      hovered: {
+        fill: string,
+        name: string,
+      },
+    },
   }
   pageElements: {
     menuPanel: {
@@ -324,6 +355,7 @@ export interface ThemeColors {
   },
   controls: {
     button: {
+      corner: string;
       primary: {
         enabled: {
           fill: string,
@@ -370,6 +402,10 @@ export interface ThemeColors {
           name: string,
           icon: string,
         },
+        // Optional. `'gradient'` + `gradient` (a CSS gradient) draws the stroke of the secondary button as
+        // a gradient instead of the solid `stroke` colours. Omitted = solid stroke, as before.
+        style?: 'solid' | 'gradient',
+        gradient?: string,
       },
       tertiary: {
         enabled: {
@@ -610,6 +646,7 @@ export interface ThemeColors {
     white: string,
     whiteTransparent800: string,
     blueTransparent300: string,
+    blueTransparent400: string,
     black: string,
     primary: string,
     grey100: string,
@@ -621,10 +658,23 @@ export interface ThemeColors {
     jetGrey150: string,
     jetGrey200: string,
     jetGrey300: string,
+    jetGrey400: string,
+    jetGrey600: string,
+    granite100: string,
+    granite200: string,
   },
   icon: {
     primary: string,
     secondary: string,
+    subtle: string,
+    primaryHovered: string,
+    hoverArea: string,
+    accent: string,
+    accentBright: string,
+    error: string,
+    reversedPrimary: string,
+    reversedSecondary: string,
+    highlight?: string,
   },
   additional: {
     red100: string,
@@ -633,6 +683,7 @@ export interface ThemeColors {
     orange100: string,
     orange500: string,
     yellow100: string,
+    yellow300: string,
     yellow500: string,
     green100: string,
     green500: string,
@@ -655,6 +706,7 @@ export interface ThemeColors {
     blue300: string,
     blue400: string,
     blue500: string,
+    blue600: string,
     purple100: string,
     purple500: string,
     purplyBlue100: string,
@@ -665,10 +717,14 @@ export interface ThemeColors {
     secondary: string,
     backgroundCabinet:string,
     notificationCardOverlay:string,
+    borderAccent?: string,
+    borderHighlight?: string,
   }
 }
 
 export interface ThemeBorders {
+  radius5: number,
+  radius4: number,
   radius3: number,
   radius2: number,
   radius1: number,
@@ -678,6 +734,7 @@ export interface ThemeBorders {
 
 export interface ThemeShadow {
   dropShadow200: string,
+  dropShadow300: string,
   dropShadow400: string,
 }
 
@@ -691,9 +748,11 @@ export interface ThemeTypography {
   h6: CSSProperties,
   h7: CSSProperties,
   h1Landing: CSSProperties,
+  h1LandingMedium?: CSSProperties,
   h2Landing: CSSProperties,
   h3Landing: CSSProperties,
   h4Landing: CSSProperties,
+  h5Landing?: CSSProperties,
   mobileH1: CSSProperties,
   mobileH2: CSSProperties,
   mobileH3: CSSProperties,
@@ -701,7 +760,13 @@ export interface ThemeTypography {
   mobileH5: CSSProperties,
   mobileH6: CSSProperties,
   mobileH7: CSSProperties,
+  mobileH1Landing?: CSSProperties,
+  mobileH1LandingMedium?: CSSProperties,
   mobileH2Landing: CSSProperties,
+  mobileH3Landing?: CSSProperties,
+  mobileH4Landing?: CSSProperties,
+  mobileH5Landing?: CSSProperties,
+  textExtraBig?: CSSProperties,
   textBig: CSSProperties,
   textBigCompact: CSSProperties,
   textRegular: CSSProperties,
@@ -713,22 +778,85 @@ export interface ThemeTypography {
   accentXL: CSSProperties,
   accentXLBold: CSSProperties,
   accentBig: CSSProperties,
+  accentBigMedium: CSSProperties,
   accentBigCompact: CSSProperties,
+  accentMedium: CSSProperties,
+  accentMediumCompact?: CSSProperties,
   accentRegular: CSSProperties,
   accentRegularCompact: CSSProperties,
   accentSmall: CSSProperties,
   accentSmallCompact: CSSProperties,
+  buttonBig?: CSSProperties,
+  buttonMedium?: CSSProperties,
+  buttonSmall?: CSSProperties,
   accentTiny: CSSProperties,
   accentTinyCompact: CSSProperties,
+  mobiletextExtraBig?: CSSProperties,
+  mobiletextBig?: CSSProperties,
+  mobiletextBigCompact?: CSSProperties,
+  mobiletextRegular?: CSSProperties,
+  mobiletextRegularCompact?: CSSProperties,
+  mobiletextSmall?: CSSProperties,
+  mobiletextSmallCompact?: CSSProperties,
+  mobiletextTiny?: CSSProperties,
+  mobiletextTinyCompact?: CSSProperties,
+  linkBig?: CSSProperties,
   linkRegular: CSSProperties,
+  linkMedium: CSSProperties,
   linkSmall: CSSProperties,
+  linkRegularCompact?: CSSProperties,
+  linkSmallCompact?: CSSProperties,
   linkTiny: CSSProperties,
+  mobileLinkBig?: CSSProperties,
+  mobileLinkRegular?: CSSProperties,
+  mobileLinkMedium?: CSSProperties,
+  mobileLinkSmall?: CSSProperties,
+  mobileLinkRegularCompact?: CSSProperties,
+  mobileLinkSmallCompact?: CSSProperties,
+  mobileLinkTiny?: CSSProperties,
+  mobileAccentBig?: CSSProperties,
+  mobileAccentBigMedium?: CSSProperties,
+  mobileAccentBigCompact?: CSSProperties,
+  mobileAccentMedium?: CSSProperties,
+  mobileAccentMediumCompact?: CSSProperties,
+  mobileAccentRegular?: CSSProperties,
+  mobileAccentRegularCompact?: CSSProperties,
+  mobileAccentSmall?: CSSProperties,
+  mobileAccentSmallCompact?: CSSProperties,
+  mobileButtonBig?: CSSProperties,
+  mobileButtonMedium?: CSSProperties,
+  mobileButtonSmall?: CSSProperties,
 }
 
 export interface ThemeFlags {
   boxStyle: 'full' | 'stroke',
   specific?: string,
   showIcons: boolean,
+}
+
+export interface ThemeSizes {
+  controls: {
+    button: {
+      // Optional. Stroke footprint (px) of contained (primary) buttons, so they get the same size as the outlined
+      // ones; omitted = no border, as before.
+      strokeWidth?: number,
+      large: {
+        padding: string,
+        // Optional. Label padding of the outlined (secondary) large button; omitted = derived from spacing as before.
+        outlinedPadding?: string,
+        // Optional. Overrides `colors.controls.button.corner` for this size.
+        radius?: number,
+      },
+      medium: {
+        padding: string,
+        radius?: number,
+      },
+      small: {
+        padding: string,
+        radius?: number,
+      }
+    }
+  }
 }
 
 export enum BREAKPOINTS {

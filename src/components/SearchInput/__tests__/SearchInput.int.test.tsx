@@ -8,6 +8,14 @@ import {
 
 import SearchInput from '../index';
 
+vi.mock('react-i18next', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('react-i18next')>();
+  return {
+    ...actual,
+    Trans: ({ children }: { children: React.ReactNode }) => <>{children}</>,
+  };
+});
+
 vi.mock('@material-ui/core', async (importOriginal) => {
   const real = await importOriginal<typeof import('@material-ui/core')>();
   return {
@@ -244,11 +252,30 @@ describe('SearchInput', () => {
 
     const items = screen.getAllByTestId('menuitem');
     fireEvent.click(items[0]);
-    expect(onClickItem).toHaveBeenCalledWith('1', 'People');
+    expect(onClickItem).toHaveBeenCalledWith('1', 'People', undefined);
 
     hoisted.popperProps.current.onClose?.();
     vi.runAllTimers();
     expect(onDropdownClose).toHaveBeenCalled();
+  });
+
+  it('uses custom popperAnchorEl when it is provided', () => {
+    const popperAnchorEl = { current: document.createElement('div') };
+
+    render(
+      <SearchInput
+        placeholder="P"
+        onSearch={vi.fn()}
+        dropdown
+        dropdownOptions={[{ groupName: 'People', items: [{ label: 'Alice', value: '1' }] }]}
+        popperAnchorEl={popperAnchorEl}
+      />,
+    );
+
+    fireEvent.change(screen.getByTestId('input'), { target: { value: 'a' } });
+    vi.advanceTimersByTime(500);
+
+    expect(hoisted.popperProps.current.anchorEl).toBe(popperAnchorEl);
   });
 
   it('does not render dropdown when no options or empty search', () => {

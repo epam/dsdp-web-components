@@ -1,8 +1,13 @@
 import { createStyles, Theme } from '@material-ui/core';
 
-const styles = ({ spacing, breakpoints }: Theme) => createStyles({
+const styles = ({ spacing, breakpoints, colors }: Theme) => createStyles({
   root: {
     '& [data-rsbs-overlay]': {
+      [breakpoints.down('tabletS')]: {
+        maxWidth: spacing(80),
+        marginLeft: 'auto',
+        marginRight: 'auto',
+      },
       [breakpoints.up('tabletS')]: {
         width: spacing(80),
         marginLeft: 'auto',
@@ -11,6 +16,8 @@ const styles = ({ spacing, breakpoints }: Theme) => createStyles({
     },
     '& [data-rsbs-backdrop]': {
       backdropFilter: 'blur(3px)',
+      backgroundColor: colors.base.blueTransparent300,
+      opacity: 0.8,
     },
   },
 });

@@ -3,13 +3,29 @@ import { createStyles, Theme } from '@material-ui/core';
 import cancelIcon from '#web-components/assets/icons/cancel.svg?url';
 import cancelHoverIcon from '#web-components/assets/icons/cancelBlack.svg?url';
 
+import { BORDER_WIDTH, getGradientStroke, getStrokeFootprint } from '#web-components/components/Button/Button.styles';
+
 import { COMPONENT_CLASSES } from '../../constants';
 
-const BORDER_WIDTH = 2;
+// Opt-in: a theme that sets `sizes.controls.button.strokeWidth` sizes formio buttons by the same (medium) tokens as
+// `Button`. Returns style fragments to spread over the legacy ones, or null for themes that keep the legacy size.
+const getMediumSizing = ({ sizes, typography }: Theme) => {
+  const medium = sizes?.controls?.button?.medium;
+  if (!sizes?.controls?.button?.strokeWidth || !medium) {
+    return null;
+  }
+  return {
+    typography: typography.buttonMedium,
+    stroke: getStrokeFootprint(sizes),
+    padding: { padding: medium.padding },
+    // `inset` is the part of the radius taken by the border of the wrapper
+    radius: (inset = 0) => (medium.radius === undefined ? {} : { borderRadius: medium.radius - inset }),
+  };
+};
 
-export const createButtonStyles = ({
+const buildButtonStyles = ({
   colors, typography, spacing, flags,
-}: Theme) => ({
+}: Theme, medium: ReturnType<typeof getMediumSizing>, gradient: ReturnType<typeof getGradientStroke>) => ({
   '.formio-component-button:not(:has(button))': {
     display: 'none',
   },
@@ -22,7 +38,9 @@ export const createButtonStyles = ({
       boxShadow: 'none !important',
       border: 'none',
       textTransform: 'none',
+      ...medium?.typography,
       borderRadius: 40,
+      ...medium?.radius(),
       borderColor: 'initial',
       '&:disabled': {
         opacity: 1,
@@ -41,6 +59,8 @@ export const createButtonStyles = ({
   [`div.${COMPONENT_CLASSES.buttonPrimaryComponent}`]: {
     '& .btn.btn:not(.editRow):not(.removeRow)': {
       padding: `${spacing(2)}px ${spacing(4)}px`,
+      ...medium?.padding,
+      ...medium?.stroke,
       backgroundColor: `${colors.controls.button.primary.enabled.fill}!important`,
       color: colors.controls.button.primary.enabled.name,
       '&:hover:not([disabled])': {
@@ -49,6 +69,7 @@ export const createButtonStyles = ({
         transition: 'background-color 1000ms ease-in',
       },
       '&:disabled': {
+        ...(medium && { borderColor: 'transparent' }),
         color: colors.controls.button.primary.disabled.name,
         backgroundColor: `${colors.controls.button.primary.disabled.fill} !important`,
       },
@@ -62,15 +83,18 @@ export const createButtonStyles = ({
   [`div.${COMPONENT_CLASSES.buttonSecondaryComponent}`]: {
     color: colors.controls.button.secondary.enabled.name,
     borderColor: colors.controls.button.secondary.enabled.stroke,
+    ...gradient?.base,
     backgroundOrigin: 'border-box',
     borderWidth: BORDER_WIDTH,
     width: 'fit-content',
     cursor: 'pointer',
     borderStyle: 'solid',
     borderRadius: spacing(5),
+    ...medium?.radius(),
     '&:hover:not(.button-disabled):not(:active)': {
       color: colors.controls.button.secondary.hovered.name,
       borderColor: flags.boxStyle === 'full' ? colors.controls.button.secondary.hovered.stroke : 'transparent',
+      ...gradient?.transparentBorder,
       backgroundImage: flags.boxStyle === 'stroke' ? colors.controls.button.secondary.hovered.stroke : 'none',
       borderWidth: BORDER_WIDTH,
 
@@ -79,12 +103,16 @@ export const createButtonStyles = ({
           flags.boxStyle === 'full' ? colors.controls.button.secondary.hovered.fill : colors.layout.backgroundPrimary
         } !important`,
         padding: `${spacing(2) - BORDER_WIDTH}px ${spacing(4) - BORDER_WIDTH}px`,
+        ...medium?.padding,
         color: colors.controls.button.secondary.enabled.name,
+        // the gradient button gets a dark hover fill, so the label switches to the hovered colour
+        ...(gradient && { color: colors.controls.button.secondary.hovered.name }),
       },
     },
     '&:active:not(.button-disabled)': {
       color: colors.controls.button.secondary.pressed.name,
       borderColor: colors.controls.button.secondary.pressed.stroke,
+      ...gradient?.transparentBorder,
       '& .btn.btn:not(.editRow):not(.removeRow)': {
         background: `${
           flags.boxStyle === 'full' ? colors.controls.button.secondary.pressed.fill : colors.layout.backgroundPrimary
@@ -95,12 +123,15 @@ export const createButtonStyles = ({
     '&.button-disabled': {
       color: colors.controls.button.secondary.disabled.name,
       borderColor: colors.controls.button.secondary.disabled.stroke,
+      ...gradient?.disabled,
       '& .btn.btn:not(.editRow):not(.removeRow)': {
         color: colors.controls.button.secondary.disabled.name,
       },
     },
     '& .btn.btn:not(.editRow):not(.removeRow)': {
       padding: `${spacing(2) - BORDER_WIDTH}px ${spacing(4) - BORDER_WIDTH}px`,
+      ...medium?.padding,
+      ...medium?.radius(BORDER_WIDTH),
       background: `${colors.layout.backgroundPrimary} !important`,
       color: colors.controls.button.secondary.enabled.name,
     },
@@ -151,6 +182,12 @@ export const createButtonStyles = ({
     },
   },
 }) as Record<string, unknown>;
+
+export const createButtonStyles = (theme: Theme) => buildButtonStyles(
+  theme,
+  getMediumSizing(theme),
+  getGradientStroke(theme.colors),
+);
 
 export default (theme: Theme) => createStyles({
   '@global': createButtonStyles(theme),

@@ -23,6 +23,8 @@ export type IconButtonProps = {
   description?: string;
   format: string;
   locale: DatePickerLocales;
+  icon?: React.ReactNode;
+  emptyValueLabel?: string;
 };
 
 function convertFormatToMask(format: string, locale: DatePickerLocales) {
@@ -71,8 +73,11 @@ const DateTimePickerInput = ({
   description,
   format,
   locale,
+  icon,
+  emptyValueLabel,
 } : IconButtonProps, ref: React.Ref<HTMLInputElement>) => {
   const inputMask = useMemo(() => convertFormatToMask(format, locale), [format, locale]);
+  const isShowingNullDisplay = !value && !!emptyValueLabel;
 
   return (
     <Input
@@ -81,13 +86,13 @@ const DateTimePickerInput = ({
       tabIndex={tabIndex}
       name={name}
       placeholder={placeholder}
-      value={value}
+      value={isShowingNullDisplay ? emptyValueLabel : value}
       onClick={onClick}
       onFocus={onFocus}
       onChangeEvent={onChange}
       disabled={disabled || inputDisabled}
-      inputMask={inputMask}
-      suffix={<IconButton disabled={disabled}><CalendarIcon /></IconButton>}
+      inputMask={isShowingNullDisplay ? undefined : inputMask}
+      suffix={<IconButton disabled={disabled}>{icon ?? <CalendarIcon />}</IconButton>}
       error={error}
       description={description}
       forceShowPlaceholder

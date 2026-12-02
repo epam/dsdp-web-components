@@ -1,0 +1,197 @@
+{
+  "Base colors": {
+    "Blue-100": {
+      "$type": "color",
+      "$value": {
+        "hex": "#e6f0ff"
+      }
+    },
+    "Blue-500": {
+      "$type": "color",
+      "$value": {
+        "hex": "#0066cc"
+      }
+    },
+    "Blue-transparent-200": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0,
+          0.4,
+          0.8
+        ],
+        "alpha": 0.5,
+        "hex": "#0066cc"
+      }
+    }
+  },
+  "Additional colors": {
+    "Green-500": {
+      "$type": "color",
+      "$value": {
+        "hex": "#00cc66"
+      }
+    },
+    "Red-500": {
+      "$type": "color",
+      "$value": {
+        "hex": "#cc0000"
+      }
+    }
+  },
+  "Text colors": {
+    "Primary": {
+      "$type": "color",
+      "$value": "{Base colors.Blue-500}"
+    },
+    "Secondary": {
+      "$type": "color",
+      "$value": "{Additional colors.Green-500}"
+    }
+  },
+  "Icon colors": {
+    "Default": {
+      "$type": "color",
+      "$value": "{Base colors.Blue-500}"
+    },
+    "Error": {
+      "$type": "color",
+      "$value": "{Additional colors.Red-500}"
+    }
+  },
+  "Borders": {
+    "Primary": {
+      "$type": "color",
+      "$value": "{Base colors.Blue-100}"
+    },
+    "Secondary": {
+      "$type": "color",
+      "$value": "{Additional colors.Green-500}"
+    }
+  },
+  "Layout": {
+    "Background": {
+      "$type": "color",
+      "$value": "#ffffff"
+    },
+    "Surface": {
+      "$type": "color",
+      "$value": "{Base colors.Blue-100}"
+    },
+    "Breakpoint": {
+      "$type": "dimension",
+      "$value": "768px"
+    }
+  },
+  "Navigation": {
+    "Navlink": {
+      "Default": {
+        "Background": {
+          "$type": "color",
+          "$value": "{Base colors.Blue-100}"
+        },
+        "Text": {
+          "$type": "color",
+          "$value": "{Base colors.Blue-500}"
+        }
+      },
+      "Hover": {
+        "Background": {
+          "$type": "color",
+          "$value": "{Additional colors.Green-500}"
+        }
+      }
+    },
+    "Topbar": {
+      "Background": {
+        "$type": "color",
+        "$value": "{Base colors.Blue-500}"
+      }
+    }
+  },
+  "Controls": {
+    "ButtonPrimary": {
+      "Default": {
+        "Background": {
+          "$type": "color",
+          "$value": "{Base colors.Blue-500}"
+        },
+        "Text": {
+          "$type": "color",
+          "$value": "#ffffff"
+        }
+      },
+      "Hover": {
+        "Background": {
+          "$type": "color",
+          "$value": "{Additional colors.Green-500}"
+        }
+      }
+    },
+    "Switch": {
+      "Enabled": {
+        "Background": {
+          "$type": "color",
+          "$value": "{Additional colors.Green-500}"
+        }
+      }
+    }
+  },
+  "Inputs": {
+    "InputField": {
+      "Default": {
+        "Background": {
+          "$type": "color",
+          "$value": "#ffffff"
+        },
+        "Border": {
+          "$type": "color",
+          "$value": "{Base colors.Blue-100}"
+        }
+      },
+      "Error": {
+        "Border": {
+          "$type": "color",
+          "$value": "{Additional colors.Red-500}"
+        }
+      }
+    },
+    "Label": {
+      "Text": {
+        "$type": "color",
+        "$value": "{Base colors.Blue-500}"
+      }
+    }
+  },
+  "Page elements": {
+    "Table": {
+      "Header": {
+        "Background": {
+          "$type": "color",
+          "$value": "{Base colors.Blue-100}"
+        },
+        "Text": {
+          "$type": "color",
+          "$value": "{Base colors.Blue-500}"
+        }
+      }
+    },
+    "AvailableService": {
+      "Background": {
+        "$type": "color",
+        "$value": "#ffffff"
+      },
+      "Border": {
+        "$type": "color",
+        "$value": "{Base colors.Blue-100}"
+      }
+    }
+  },
+  "Color not used": {
+    "Transparent": {
+      "$type": "color",
+      "$value": "transparent"
+    }
+  }
+}

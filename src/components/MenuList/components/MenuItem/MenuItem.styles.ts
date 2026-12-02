@@ -3,11 +3,11 @@ import { createStyles, Theme } from '@material-ui/core';
 const styles = ({ spacing, colors, breakpoints }: Theme) => createStyles({
   enabled: {
     width: '100%',
-    display: 'inline-flex',
+    display: 'flex',
+    alignItems: 'center',
     whiteSpace: 'nowrap',
     padding: spacing(2),
     overflow: 'hidden',
-    textOverflow: 'ellipsis',
     color: colors.pageElements.dropdownMenuOption.enabled.name,
     '&:hover': {
       color: colors.pageElements.dropdownMenuOption.hovered.name,
@@ -29,14 +29,14 @@ const styles = ({ spacing, colors, breakpoints }: Theme) => createStyles({
     cursor: 'default',
   },
   value: {
-    position: 'relative',
-    width: '100%',
-    paddingRight: spacing(5),
+    flex: 1,
+    minWidth: 0,
+    overflow: 'hidden',
+    textOverflow: 'ellipsis',
   },
   icon: {
-    position: 'absolute',
-    top: spacing(2),
-    right: spacing(2),
+    flexShrink: 0,
+    marginLeft: 'auto',
   },
 });
 

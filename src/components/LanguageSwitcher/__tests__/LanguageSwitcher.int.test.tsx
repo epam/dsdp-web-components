@@ -158,4 +158,26 @@ describe('LanguageSwitcher', () => {
     expect(screen.getByTestId('trigger')).toHaveTextContent('En');
     expect(screen.getByTestId('trigger')).not.toHaveTextContent('EN');
   });
+
+  it('keeps the text trigger on mobile when showLabelOnMobile is true', () => {
+    isDesktop = false;
+    render(<LanguageSwitcher language="en" languageList={['en', 'uk']} onChange={vi.fn()} showLabelOnMobile />);
+
+    const dd = screen.getByTestId('dropdown');
+    expect(dd).toHaveAttribute('data-hideicon', 'false');
+    expect(dd).toHaveAttribute('data-has-activator', 'false');
+    expect(screen.getByTestId('trigger')).toHaveTextContent('EN');
+  });
+
+  it('hides the globe icon when hideLanguageIcon is true', () => {
+    render(<LanguageSwitcher language="en" languageList={['en', 'uk']} onChange={vi.fn()} hideLanguageIcon />);
+    expect(screen.queryByTestId('language-icon')).toBeNull();
+    expect(screen.getByTestId('trigger')).toHaveTextContent('EN');
+  });
+
+  it('passes a custom dropdown icon to the dropdown menu', () => {
+    const icon = <i data-xpath="caret" />;
+    render(<LanguageSwitcher language="en" languageList={['en']} onChange={vi.fn()} dropdownIcon={icon} />);
+    expect(ddStore.props.current.iconElement).toBe(icon);
+  });
 });

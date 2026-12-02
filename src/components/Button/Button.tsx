@@ -25,6 +25,7 @@ export type ButtonProps = Pick<MaterialButtonProps,
 'buttonRef'> & {
   variant?: ButtonVariants;
   'data-xpath'?: string;
+  'data-disable-in-preview'?: boolean;
 };
 
 const useStyles = makeStyles(styles, { name: 'Button' });
@@ -61,6 +62,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>((
     disableRipple,
     fullWidth,
     'data-xpath': dataXPath,
+    'data-disable-in-preview': dataDisableInPreview,
     type,
     endIcon,
     ...rest
@@ -92,6 +94,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>((
         endIcon={endIcon}
         disableRipple={disableRipple !== false}
         data-xpath={dataXPath}
+        data-disable-in-preview={dataDisableInPreview}
       >
         {children}
       </MaterialButton>

@@ -22,6 +22,7 @@ const styles = ({
     ...typography.textRegular,
     padding: spacing(2),
     outline: flags.boxStyle === 'stroke' ? 'none' : `1px solid ${colors.inputs.inputField.enabled.stroke}`,
+    outlineOffset: '-2px',
     borderRadius: colors.inputs.inputField.corner,
     '&:hover:not($focused):not($disabled)': {
       outline: flags.boxStyle === 'stroke' ? 'none' : `1px solid ${colors.inputs.inputField.hovered.stroke}`,

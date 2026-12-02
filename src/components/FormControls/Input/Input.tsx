@@ -13,7 +13,7 @@ import FieldError from '#web-components/components/FieldError';
 import DescriptionBox from '#web-components/components/DescriptionBox';
 import InputMask from './InputMask';
 import InputNumberFormat from './InputNumberFormat';
-import { parseValueToNumber } from '../../Form/utils';
+import { parseValueToNumber } from '../../Form/inputUtils';
 import styles from './Input.styles';
 
 const useStyles = makeStyles(styles, { name: 'Input' });
@@ -56,6 +56,7 @@ export type InputProps = Pick<TextFieldProps,
   textArea?: {
     rows?: number;
     autoExpand?: boolean;
+    maxRows?: number;
   }
   requireDecimal?: boolean;
   decimalLimit?: number;
@@ -115,17 +116,29 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(({
     if (!textArea?.autoExpand) {
       return undefined;
     }
+
     const elTarget = e.target;
+    const currentHeight = elTarget.offsetHeight;
     elTarget.style.height = 'auto';
-    elTarget.style.height = `${elTarget.scrollHeight}px`;
+
+    const lineHeight = parseFloat(window.getComputedStyle(elTarget).lineHeight) || 24;
+    const maxHeight = textArea.maxRows ? lineHeight * textArea.maxRows : Infinity;
+    const capped = elTarget.scrollHeight > maxHeight;
+
+    elTarget.style.height = `${capped ? currentHeight : elTarget.scrollHeight}px`;
+    elTarget.style.overflowY = capped ? 'auto' : 'hidden';
+    elTarget.style.resize = capped ? 'vertical' : '';
+
     return undefined;
-  }, [textArea?.autoExpand]);
+  }, [textArea?.autoExpand, textArea?.maxRows]);
 
   useEffect(() => {
     const textField = textFieldRef.current;
     textField?.addEventListener('input', handleResize as unknown as EventListener);
 
-    return () => textField?.removeEventListener('input', handleResize as unknown as EventListener);
+    return () => {
+      textField?.removeEventListener('input', handleResize as unknown as EventListener);
+    };
   }, [handleResize, textArea?.autoExpand]);
   useLayoutEffect(() => {
     if (textFieldRef.current) {

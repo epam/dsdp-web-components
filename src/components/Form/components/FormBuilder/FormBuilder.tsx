@@ -40,7 +40,7 @@ const EXPERIMENTAL_COMPONENT_NAMES: Array<FormioComponentName> = [
 //   FormioComponentName.textareaLegacy,
 // ];
 
-const LATEST_COMPONENT_NAMES: Array<FormioComponentName> = [
+export const LATEST_COMPONENT_NAMES: Array<FormioComponentName> = [
   FormioComponentName.datetimeLatest,
   FormioComponentName.selectLatest,
   FormioComponentName.fileLatest,
@@ -61,10 +61,6 @@ const LATEST_COMPONENT_NAMES: Array<FormioComponentName> = [
 
 const experimentalComponentsConfig = Object.fromEntries(
   EXPERIMENTAL_COMPONENT_NAMES.map((key) => [key, true]),
-);
-
-const latestComponentsConfig = Object.fromEntries(
-  LATEST_COMPONENT_NAMES.map((key) => [key, true]),
 );
 
 const useStyles = makeStyles(styles, { name: 'FormBuilder' });
@@ -88,6 +84,7 @@ export interface FormBuilderProps {
   fileMaxSize?: string,
   fileMaxTotalSize?: string,
   i18n: FormI18n,
+  latestComponentNames?: Array<FormioComponentName>,
 }
 
 export default function FormBuilder({
@@ -99,7 +96,8 @@ export default function FormBuilder({
   fileMaxSize,
   fileMaxTotalSize,
   i18n,
-}: FormBuilderProps) {
+  latestComponentNames = LATEST_COMPONENT_NAMES,
+}: Readonly<FormBuilderProps>) {
   const classes = useStyles();
   const builder = useRef();
   const theme = useTheme();
@@ -134,7 +132,7 @@ export default function FormBuilder({
           title: localization.premiumTitle,
           default: true,
           weight: 0,
-          components: latestComponentsConfig,
+          components: Object.fromEntries(latestComponentNames.map((key) => [key, true])),
         },
         customAdvanced: {
           title: localization.advancedTitle,
@@ -174,7 +172,7 @@ export default function FormBuilder({
       language,
       theme,
     };
-  }, [theme, language, localization]);
+  }, [theme, language, localization, latestComponentNames]);
 
   return (
     <div className={`bootstrapFormStyles ${classes.container}`}>

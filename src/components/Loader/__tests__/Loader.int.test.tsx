@@ -108,4 +108,19 @@ describe('Loader', () => {
     expect(typo).toHaveClass('description');
     expect(typo).toHaveTextContent('Please wait...');
   });
+
+  it('applies descriptionClassName to the description alongside the default class', () => {
+    render(
+      <Loader
+        showLoaderContent
+        description="Please wait..."
+        descriptionClassName="customDescription"
+        loaderIcon={<div />}
+      />,
+    );
+
+    const typo = screen.getByTestId('typography');
+    expect(typo).toHaveClass('description');
+    expect(typo).toHaveClass('customDescription');
+  });
 });

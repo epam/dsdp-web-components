@@ -7,7 +7,7 @@ import { render, screen } from '#shared/utils/testUtils';
 
 import Input from '../Input';
 
-import { parseValueToNumber } from '../../../Form/utils';
+import { parseValueToNumber } from '../../../Form/inputUtils';
 
 vi.mock('@material-ui/core', async () => {
   const actual = await vi.importActual<any>('@material-ui/core');
@@ -88,7 +88,7 @@ vi.mock('#web-components/components/DescriptionBox', () => ({
   default: ({ description }: any) => <div data-xpath="desc">{description}</div>,
 }));
 
-vi.mock('../../../Form/utils', () => ({
+vi.mock('../../../Form/inputUtils', () => ({
   __esModule: true,
   parseValueToNumber: vi.fn(() => 123),
 }));

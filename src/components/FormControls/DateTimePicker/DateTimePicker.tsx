@@ -33,6 +33,8 @@ export interface DateTimePickerProps {
   description?: string;
   checkDateDisabled?: (date?: string) => boolean;
   locale?: string;
+  icon?: React.ReactNode;
+  emptyValueLabel?: string;
 }
 
 export interface Props extends DateTimePickerProps, WithMediaQueryProps, WithStyles<typeof styles> { }
@@ -93,6 +95,10 @@ export default class DateTimePicker extends Component<Props> {
     this.setState({ isYearPickerOpen: state });
   };
 
+  handleCalendarOpen = () => {
+    this.setState({ isYearPickerOpen: false });
+  };
+
   getValue = (value: string | null) => {
     return (value && DateTime.fromISO(value).isValid) ? DateTime.fromISO(value).toJSDate() : null;
   };
@@ -113,6 +119,8 @@ export default class DateTimePicker extends Component<Props> {
       enableTime,
       error,
       isLessThanTabletL,
+      icon,
+      emptyValueLabel,
     } = this.props;
     const { isYearPickerOpen } = this.state;
     const selected = this.getValue(value);
@@ -131,6 +139,7 @@ export default class DateTimePicker extends Component<Props> {
           showTimeSelectOnly={!enableDate}
           selected={selected}
           onChange={this.setValue}
+          onCalendarOpen={this.handleCalendarOpen}
           tabIndex={tabIndex ? parseInt(tabIndex, 10) : undefined}
           filterDate={this.filterDate}
           calendarClassName={clsx('datepickerStyles', classes.calendar)}
@@ -144,6 +153,8 @@ export default class DateTimePicker extends Component<Props> {
               description={description}
               format={format}
               locale={this.locale}
+              icon={icon}
+              emptyValueLabel={emptyValueLabel}
             />
           )}
           customTimeInput={<TimePicker />}

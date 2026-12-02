@@ -5,12 +5,13 @@ import {
 } from '@material-ui/core';
 import { ClassNameMap } from '@material-ui/core/styles/withStyles';
 import Typography from '#web-components/components/Typography';
+import TextAvatar from '#web-components/components/AccountMenu/components/TextAvatar';
 import DropdownMenu from '#web-components/components/DropdownMenu';
 import MenuItem from '#web-components/components/MenuList/components/MenuItem';
 import Divider from '#web-components/components/Divider';
 import Button, { ButtonVariants } from '#web-components/components/Button';
 import NavLink from '#web-components/components/Navbar/components/NavLink';
-import UserCircleIcon from '#web-components/components/Icons/UserCircle';
+import SignOutIcon from '#web-components/components/Icons/SignOut';
 
 import styles from './AccountMenu.styles';
 
@@ -20,17 +21,27 @@ export interface AccountMenuProps {
   disabled?: boolean,
   onProfileClick?: () => void,
   onLogoutClick: () => void,
+  onBackToPortalClick?: () => void,
+  backToPortalPath?: string,
   xPath: {
     logout: string,
+    avatar?: string,
+    avatarPlaceholder?: string,
   },
   classes?: Partial<ClassNameMap<keyof ReturnType<typeof styles>>>,
   profileLabel: string,
   logoutLabel: string,
+  backToPortalLabel?: string,
   shortName: string,
   profilePath: string,
   linkComponent: React.ElementType,
   enableAvatar?: boolean,
+  avatarSrc?: string,
   customDropDownIcon?: React.ReactElement,
+  showProfileIcon?: boolean,
+  showBackToPortalIcon?: boolean,
+  showUserNameInsteadProfileLabel?: boolean,
+  showFullNameInDropdown?: boolean,
 }
 
 const useStyles = makeStyles(styles, { name: 'AccountMenu' });
@@ -40,31 +51,42 @@ export default function AccountMenu({
   selected = false,
   disabled = false,
   onLogoutClick,
+  onBackToPortalClick = undefined,
   xPath = { logout: 'accountMenu.logout' },
   profileLabel,
   logoutLabel,
+  backToPortalLabel = undefined,
   shortName,
   enableAvatar = false,
+  avatarSrc = undefined,
   profilePath,
   linkComponent,
   classes: customClasses = {},
   customDropDownIcon = undefined,
   onProfileClick = () => {},
+  showProfileIcon = false,
+  showBackToPortalIcon = false,
+  backToPortalPath = undefined,
+  showUserNameInsteadProfileLabel = false,
+  showFullNameInDropdown = true,
 }: Readonly<AccountMenuProps>): JSX.Element {
   const classes = useStyles({ classes: customClasses });
   const isDesktopView = useMediaQuery(({ breakpoints }: Theme) => breakpoints.up('desktopS'));
+
+  const avatarIcon = avatarSrc
+    ? <img src={avatarSrc} alt="" className={classes.avatarImage} data-xpath={xPath.avatar} />
+    : <TextAvatar name={shortName} dataXpath={xPath.avatarPlaceholder} />;
 
   return (
     <Box className={classes.menu}>
       {isDesktopView ? (
         <DropdownMenu
+          fullWidth
           iconElement={customDropDownIcon}
           triggerElement={(
             enableAvatar ? (
               <div className={classes.desktopNameWrapper}>
-                <span>
-                  <UserCircleIcon />
-                </span>
+                {avatarIcon}
                 <Typography variant="accentSmallCompact">{shortName}</Typography>
               </div>
             ) : (
@@ -81,7 +103,7 @@ export default function AccountMenu({
           placement="top-start"
         >
           <div>
-            {name && (
+            {showFullNameInDropdown && name && (
             <MenuItem className={classes.menuItem}>
               {name}
             </MenuItem>
@@ -89,6 +111,11 @@ export default function AccountMenu({
             <MenuItem onClick={onProfileClick} className={classes.menuItem}>
               {profileLabel}
             </MenuItem>
+            {backToPortalLabel && onBackToPortalClick && (
+              <MenuItem onClick={onBackToPortalClick} className={classes.menuItem}>
+                {backToPortalLabel}
+              </MenuItem>
+            )}
             <Divider className={classes.divider} />
             <MenuItem
               data-xpath={xPath.logout}
@@ -100,16 +127,31 @@ export default function AccountMenu({
         </DropdownMenu>
       ) : (
         <>
-          <Typography
-            data-xpath="accountMenu.mobileTrigger"
-            variant="accentSmallCompact"
-            className={classes.mobileName}
-          >
-            {shortName}
-          </Typography>
-
-          <NavLink component={linkComponent} to={profilePath} name={profileLabel} className={classes.mb4} />
-          <Divider />
+          {!showUserNameInsteadProfileLabel && (
+            <Typography
+              data-xpath="accountMenu.mobileTrigger"
+              variant="accentSmallCompact"
+              className={classes.mobileName}
+            >
+              {shortName}
+            </Typography>
+          )}
+          <NavLink
+            component={linkComponent}
+            to={profilePath}
+            name={showUserNameInsteadProfileLabel ? shortName : profileLabel}
+            className={!backToPortalLabel || !backToPortalPath ? classes.mb4 : undefined}
+            icon={showProfileIcon ? <TextAvatar name={shortName} dataXpath={xPath.avatarPlaceholder} /> : undefined}
+          />
+          {backToPortalLabel && backToPortalPath && (
+            <NavLink
+              component={linkComponent}
+              to={backToPortalPath}
+              name={backToPortalLabel}
+              className={classes.mb4}
+              icon={showBackToPortalIcon ? <SignOutIcon /> : undefined}
+            />
+          )}
           <Button
             className={clsx(classes.logoutButton, classes.mb4)}
             variant={ButtonVariants.secondary}

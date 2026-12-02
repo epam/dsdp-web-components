@@ -37,8 +37,12 @@ import ServiceCard from './components/ServiceCard';
 import PaymentWidget from './components/PaymentWidget';
 import Typewriter from './components/Typewriter';
 import BoldBeforeColon from './components/BoldBeforeColon';
+import HtmlContent from './components/HtmlContent';
+import CountdownTimer from './components/CountdownTimer';
 
 export { ButtonVariants } from './components/Button';
+export type { HtmlContentProps } from './components/HtmlContent';
+export type { CountdownTimerProps } from './components/CountdownTimer';
 export {
   DropdownMenu,
   Button,
@@ -80,6 +84,8 @@ export {
   PaymentWidget,
   Typewriter,
   BoldBeforeColon,
+  HtmlContent,
+  CountdownTimer,
 };
 
 export * as STYLES from './styles';

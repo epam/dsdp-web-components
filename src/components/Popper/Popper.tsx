@@ -52,7 +52,11 @@ export default function Popper(props: PopperProps) {
               const { reference, popper } = instance; // Reference and popper elements
 
               if (fullWidth && reference && popper) {
-                popper.style.width = `${reference.offsetWidth}px`;
+                const targetWidth = `${reference.offsetWidth}px`;
+                if (popper.style.width !== targetWidth) {
+                  popper.style.width = targetWidth;
+                  instance.scheduleUpdate();
+                }
               }
               return data;
             },

@@ -41,6 +41,8 @@ export function propsComparator(prevProps: Props, nextProps: Props) {
 
 export default function FormioForm(props: Readonly<Props>) {
   const theme = useTheme();
+  const { i18n } = props;
+
   const confirmModalInit = useMemo(() => ({
     confirmationText: '',
     callBack: () => null,
@@ -60,14 +62,13 @@ export default function FormioForm(props: Readonly<Props>) {
     confirmModal.current.callBack();
     confirmModal.current = confirmModalInit;
   }, [confirmModalInit]);
-  const { i18n } = props;
   return (
     <div>
       <FormStyles />
       <FormMemorized {...props} theme={theme} handleOpenConfirm={handleOpenConfirm} />
       <ConfirmModal
         title={i18n.t('confirmModalTitle')}
-        confirmationText={confirmModal.current.confirmationText}
+        confirmationText={i18n.t(confirmModal.current.confirmationText)}
         isOpen={isConfirmModalOpen}
         submitText={i18n.t('approve')}
         cancelText={i18n.t('cancel')}

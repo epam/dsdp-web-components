@@ -30,6 +30,7 @@ interface Props {
   parentPath?: string;
   parent?: CommonComponentFields;
   fileServiceNonSupport?: boolean;
+  disableFileDownload?: boolean;
   formRef?: React.Ref<unknown>;
   handleOpenConfirm: (callBack: () => void, confirmationText: string) => void;
   theme: Theme;
@@ -53,6 +54,7 @@ function FormMemorized({
   parentPath,
   parent,
   fileServiceNonSupport,
+  disableFileDownload,
   onChange,
   formRef,
   theme,
@@ -124,6 +126,7 @@ function FormMemorized({
         blackList,
         [INITIAL_DATA_KEY]: submission?.data || {},
         invalidComponentValueMessage,
+        disableFileDownload,
       }}
       onSubmit={debouncedSubmit}
       submission={submission ?? undefined}

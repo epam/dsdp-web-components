@@ -166,7 +166,7 @@ describe('AccountMenu', () => {
     expect(screen.getByTestId('dropdown')).toHaveAttribute('data-class', expect.stringContaining('disabled'));
   });
 
-  it('renders mobile layout with name, NavLink, Divider and logout Button', () => {
+  it('renders mobile layout with name, NavLink and logout Button', () => {
     isDesktop = false;
     const onLogoutClick = vi.fn();
     render(
@@ -187,8 +187,6 @@ describe('AccountMenu', () => {
     expect(link).toHaveAttribute('href', '/me');
     expect(link).toHaveTextContent('Open profile');
     expect(link).toHaveClass('mb4');
-
-    expect(screen.getByTestId('divider')).toBeInTheDocument();
 
     const btn = screen.getByTestId('button');
     expect(btn).toHaveAttribute('data-variant', 'secondary');

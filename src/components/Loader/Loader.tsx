@@ -9,26 +9,31 @@ interface Props {
   className?: string;
   show?: boolean;
   description?: string;
+  descriptionClassName?: string;
   loaderIcon: React.ReactElement;
   showLoaderContent?: boolean;
+  disableAnimation?: boolean;
   'data-xpath'?: string;
 }
 
 const useStyles = makeStyles(styles, { name: 'Loader' });
 
 export default function Loader({
-  className, show = true, showLoaderContent, description, 'data-xpath': dataXPath, loaderIcon,
-}: Props) {
+  className, show = true, showLoaderContent, disableAnimation = false, description, descriptionClassName,
+  'data-xpath': dataXPath, loaderIcon,
+}: Readonly<Props>) {
   const classes = useStyles();
   const theme = useTheme();
   return (
     <div className={clsx(classes.root, className, !show && classes.hide)} data-xpath={dataXPath}>
       <div className={clsx(classes.loaderBox, { [classes.hide]: !showLoaderContent })}>
-        <div className={classes.whiteStroke} />
-        <div className={classes.rotatableUnitOverflow}>
-          <div className={classes.rotatableUnit} />
-        </div>
-        <div className={classes.loaderBorder}>
+        {!disableAnimation && <div className={classes.whiteStroke} />}
+        {!disableAnimation && (
+          <div className={classes.rotatableUnitOverflow}>
+            <div className={classes.rotatableUnit} />
+          </div>
+        )}
+        <div className={clsx(classes.loaderBorder, disableAnimation && classes.hidden)}>
           <svg width="140" height="140" viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path
               fill={theme.colors.pageElements.loader.descriptionBackground}
@@ -53,12 +58,12 @@ export default function Loader({
             />
           </svg>
         </div>
-        <div className={classes.loader}>
+        <div className={clsx(!disableAnimation && classes.loader)}>
           { loaderIcon }
         </div>
       </div>
       {description && (
-        <Typography variant="h7" className={classes.description}>
+        <Typography variant="h7" className={clsx(classes.description, descriptionClassName)}>
           {description}
         </Typography>
       )}

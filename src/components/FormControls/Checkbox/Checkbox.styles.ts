@@ -28,6 +28,11 @@ const styles = ({
   labelText: {
     marginRight: spacing(0.5),
   },
+  error: {
+    '& svg': {
+      fill: colors.icon.error,
+    },
+  },
 });
 
 export default styles;

@@ -5,7 +5,6 @@ import MuiRadioGroup from '@material-ui/core/RadioGroup';
 import FormControlLabel from '@material-ui/core/FormControlLabel';
 import FormControl from '@material-ui/core/FormControl';
 import clsx from 'clsx';
-import uniqueId from 'lodash/uniqueId';
 import isNil from 'lodash/isNil';
 import { FormControlError } from '#web-components/types/formControls';
 import DescriptionBox from '#web-components/components/DescriptionBox';
@@ -16,6 +15,7 @@ import FieldError from '../../FieldError';
 interface ItemProps {
   value: string,
   label: string,
+  after?: React.ReactNode,
 }
 
 export interface RadioGroupProps {
@@ -56,25 +56,33 @@ export default class RadioGroup extends Component<Props> {
         classes={{ root: classes.root }}
       >
         <MuiRadioGroup value={value} onChange={this.handleChange} row={row} classes={{ root: classes.radioGroupRoot }}>
-          {items.map((item: ItemProps) => (
-            <FormControlLabel
-              key={uniqueId(item.value)}
-              value={item.value}
-              disabled={disabled}
-              label={item.label}
-              labelPlacement={labelPlacement || 'end'}
-              className={clsx(classes.label, disabled && classes.disabled)}
-              control={(
-                <Radio
-                  checked={!isNil(value) && item.value === (value as string).toString()}
-                  color="default"
-                  name={name}
-                  className={classes.radio}
-                  disableRipple
+          {items.map((item: ItemProps, index: number) => {
+            const isChecked = !isNil(value) && item.value === (value as string).toString();
+            const tabIndex = isChecked || (isNil(value) && index === 0) ? 0 : -1;
+            return (
+            // eslint-disable-next-line react/no-array-index-key
+              <React.Fragment key={`${index}`}>
+                <FormControlLabel
+                  value={item.value}
+                  disabled={disabled}
+                  label={item.label}
+                  labelPlacement={labelPlacement || 'end'}
+                  className={clsx(classes.label, disabled && classes.disabled)}
+                  control={(
+                    <Radio
+                      checked={isChecked}
+                      color="default"
+                      name={name}
+                      className={classes.radio}
+                      disableRipple
+                      inputProps={{ tabIndex }}
+                    />
+                )}
                 />
-              )}
-            />
-          ))}
+                {!isNil(value) && item.value === (value as string).toString() && item.after}
+              </React.Fragment>
+            );
+          })}
         </MuiRadioGroup>
         {description && <DescriptionBox description={description} />}
         {error && (

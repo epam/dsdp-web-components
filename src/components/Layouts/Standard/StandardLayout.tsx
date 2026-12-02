@@ -18,6 +18,8 @@ import type {
   SidebarContentClassKey,
 } from '#web-components/components/Layouts/components/SidebarContent/SidebarContent.styles';
 import IconButton from '#web-components/components/IconButton';
+import FlashMessage, { ViewType } from '#web-components/components/FlashMessage';
+import { WarningDiamondIcon } from '@phosphor-icons/react';
 import styles, { StandardLayoutClassKey } from './StandardLayout.styles';
 
 export interface StandardLayoutProps {
@@ -43,8 +45,10 @@ export interface StandardLayoutProps {
   loader?: React.ReactNode;
   footer?: React.ReactNode;
   showNavigation: boolean;
+  errorBannerText?: string;
   className?: string;
   customClasses?: Partial<ClassNameMap<StandardLayoutClassKey>>;
+  banner?: React.ReactNode;
 }
 
 const useStyles = makeStyles(styles, { name: 'StandardLayout' });
@@ -65,8 +69,10 @@ export default function StandardLayout(props: StandardLayoutProps) {
     loader = null,
     footer = null,
     showNavigation,
+    errorBannerText = '',
     className = '',
     customClasses = {},
+    banner = null,
   } = props;
   const higherThanTabletL = useMediaQuery((theme: Theme) => theme.breakpoints.up('desktopS'));
   const isLessThanTabletL = useMediaQuery((theme: Theme) => theme.breakpoints.down('tabletL'));
@@ -100,6 +106,7 @@ export default function StandardLayout(props: StandardLayoutProps) {
             </Grid>
           )}
           <Grid xs={12} item className={classes.content}>
+            {banner}
             <Box>
               {higherThanTabletL
                 ? (
@@ -165,6 +172,15 @@ export default function StandardLayout(props: StandardLayoutProps) {
                   >
                     {title}
                   </Typography>
+                  {!!errorBannerText && (
+                    <FlashMessage
+                      status="error"
+                      viewType={ViewType.plain}
+                      message={errorBannerText}
+                      className={classes.errorBanner}
+                      customIcon={WarningDiamondIcon}
+                    />
+                  )}
                   {description
                     && (
                     <Typography

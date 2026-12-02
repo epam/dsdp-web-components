@@ -105,6 +105,9 @@ const standardLayoutStyles = (theme: Theme) => createStyles({
     wordBreak: 'break-word',
     textAlign: 'center',
   },
+  hidden: {
+    display: 'none',
+  },
 });
 
 export default standardLayoutStyles;

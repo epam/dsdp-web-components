@@ -1,6 +1,6 @@
 import { createStyles, Theme } from '@material-ui/core';
 
-const styles = ({ spacing }: Theme) => createStyles({
+const styles = ({ spacing, colors }: Theme) => createStyles({
   avatar: {
     display: 'flex',
     alignItems: 'center',
@@ -8,10 +8,14 @@ const styles = ({ spacing }: Theme) => createStyles({
     width: spacing(4),
     height: spacing(4),
     borderRadius: '50%',
-    border: '1px solid',
-    borderColor: 'inherit',
-    color: 'inherit',
+    border: `1px solid ${colors.additional.royalBlue700}`,
+    backgroundColor: colors.base.white,
+    color: colors.additional.royalBlue700,
     flexShrink: 0,
+  },
+  fullSize: {
+    width: spacing(6),
+    height: spacing(6),
   },
 });
 

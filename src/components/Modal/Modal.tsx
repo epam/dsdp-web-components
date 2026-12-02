@@ -27,6 +27,9 @@ export type ModalProps = Pick<DialogProps,
   disableBackdropClick?: boolean;
   modalzIndex?: number;
   icon?: React.ReactNode;
+  submitBtnDisabled?: boolean;
+  submitButtonVariant?: ButtonVariants;
+  closeButtonVariant?: ButtonVariants;
 };
 
 export interface Props extends WithWidth, WithStyles<typeof styles>, ModalProps { }
@@ -67,6 +70,9 @@ export default class Modal extends React.Component<Props & WithStyles<typeof sty
       width,
       onEntered,
       keepMounted,
+      submitBtnDisabled = false,
+      submitButtonVariant = ButtonVariants.primary,
+      closeButtonVariant = ButtonVariants.secondary,
     } = this.props;
 
     return (
@@ -116,14 +122,20 @@ export default class Modal extends React.Component<Props & WithStyles<typeof sty
           >
             {
               submitText && (
-                <Button size="large" onClick={onSubmit} className={classes.submitBtn}>
+                <Button
+                  size="large"
+                  onClick={onSubmit}
+                  className={classes.submitBtn}
+                  disabled={submitBtnDisabled}
+                  variant={submitButtonVariant}
+                >
                   {submitText}
                 </Button>
               )
             }
             {
               cancelText && (
-                <Button size="large" onClick={this.handleClose} variant={ButtonVariants.secondary}>
+                <Button size="large" onClick={this.handleClose} variant={closeButtonVariant}>
                   {cancelText}
                 </Button>
               )

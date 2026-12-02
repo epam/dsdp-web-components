@@ -1,0 +1,100 @@
+{
+  "modes": [
+    {
+      "name": "Mode 1",
+      "variables": [
+        {
+          "name": "Headline_H1",
+          "type": "typography",
+          "value": {
+            "fontFamily": "Source Sans 3",
+            "fontWeight": "Medium",
+            "fontSize": 32,
+            "lineHeight": 42
+          }
+        },
+        {
+          "name": "Headline_H2",
+          "type": "typography",
+          "value": {
+            "fontFamily": "Source Sans 3",
+            "fontWeight": "Medium",
+            "fontSize": 24,
+            "lineHeight": 36
+          }
+        },
+        {
+          "name": "Body_regular",
+          "type": "typography",
+          "value": {
+            "fontFamily": "Source Sans 3",
+            "fontWeight": "Regular",
+            "fontSize": 16,
+            "lineHeight": 24
+          }
+        },
+        {
+          "name": "Body_regular_compact",
+          "type": "typography",
+          "value": {
+            "fontFamily": "Source Sans 3",
+            "fontWeight": "Regular",
+            "fontSize": 16,
+            "lineHeight": 18
+          }
+        },
+        {
+          "name": "Link_regular",
+          "type": "typography",
+          "value": {
+            "fontFamily": "Source Sans 3",
+            "fontWeight": "Regular",
+            "fontSize": 16,
+            "lineHeight": 24,
+            "textDecoration": "underline"
+          }
+        },
+        {
+          "name": "Accent_semibold",
+          "type": "typography",
+          "value": {
+            "fontFamily": "Source Sans 3",
+            "fontWeight": "SemiBold",
+            "fontSize": 16,
+            "lineHeight": 24
+          }
+        },
+        {
+          "name": "Accent_bold_extra_big",
+          "type": "typography",
+          "value": {
+            "fontFamily": "Source Sans 3",
+            "fontWeight": "Bold",
+            "fontSize": 20,
+            "lineHeight": 30
+          }
+        },
+        {
+          "name": "H1 mobile",
+          "type": "typography",
+          "value": {
+            "fontFamily": "Source Sans 3",
+            "fontWeight": "Medium",
+            "fontSize": 36,
+            "lineHeight": 48
+          }
+        },
+        {
+          "name": "Not_mapped_style",
+          "type": "typography",
+          "value": {
+            "fontFamily": "Source Sans 3",
+            "fontWeight": "Regular",
+            "fontSize": 12,
+            "lineHeight": 16
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,13 +1,14 @@
 import { makeStyles } from '@material-ui/core';
 import React, { useCallback } from 'react';
-import Button from '#web-components/components/Button';
-import Typography from '#web-components/components/Typography';
-import StandardLayout from '#web-components/components/Layouts/Standard';
+import Button, { ButtonVariants } from '#web-components/components/Button';
+import Typography, { TypographyProps } from '#web-components/components/Typography';
+import StandardLayout, { StandardLayoutProps } from '#web-components/components/Layouts/Standard';
 import { ErrorInfo } from '#web-components/types/common';
 import LogoLink from '#web-components/components/Navbar/components/LogoLink';
 import { ArrowLeftIcon } from '#web-components/components/Icons';
 import InlineButton from '#web-components/components/InlineButton';
 import FlashMessage, { ViewType } from '#web-components/components/FlashMessage';
+import type { FlashMessageProps } from '#web-components/components/FlashMessage';
 import SystemErrorDescription from '#web-components/components/Layouts/Error/components/SystemErrorDescription';
 import EmailSupportError from '#web-components/components/Layouts/Error/components/EmailSupportError';
 import Grid from '#web-components/components/Grid';
@@ -42,6 +43,15 @@ interface ErrorLayoutProps {
     body: string
   },
   topbar?: React.ReactNode;
+  footer?: React.ReactNode;
+  iconsComponent?: FlashMessageProps['iconsComponent'];
+  buttonVariant?: ButtonVariants;
+  customClasses?: StandardLayoutProps['customClasses'];
+  sideBarContentCustomClasses?: StandardLayoutProps['sideBarContentCustomClasses'];
+  topBarCustomClasses?: StandardLayoutProps['topBarCustomClasses'];
+  className?: string;
+  subHeaderVariant?: TypographyProps['variant'];
+  errorLayoutClasses?: Partial<ReturnType<typeof useStyles>>;
 }
 
 const useStyles = makeStyles(styles, { name: 'ErrorLayout' });
@@ -66,8 +76,17 @@ export default function ErrorLayout({
   supportEmail,
   logoIcon,
   topbar,
-}: ErrorLayoutProps) {
-  const classes = useStyles();
+  footer,
+  iconsComponent,
+  buttonVariant,
+  customClasses,
+  sideBarContentCustomClasses,
+  topBarCustomClasses,
+  className,
+  subHeaderVariant = 'h4',
+  errorLayoutClasses,
+}: Readonly<ErrorLayoutProps>) {
+  const classes = useStyles({ classes: errorLayoutClasses });
 
   const backLinkTitle = componentProps.backLinkTitle || defaultBackLinkTitle;
   const backLinkPath = componentProps.backLink || homePath;
@@ -101,11 +120,16 @@ export default function ErrorLayout({
         />,
       }}
       topbar={topbar}
+      footer={footer}
       showNavigation
+      customClasses={customClasses}
+      sideBarContentCustomClasses={sideBarContentCustomClasses}
+      topBarCustomClasses={topBarCustomClasses}
+      className={className}
     >
       <Grid container className={classes.root}>
         <Grid item xs={12} tabletL={8}>
-          <Typography variant="h4">
+          <Typography variant={subHeaderVariant}>
             {message || defaultMessage}
           </Typography>
           <Typography variant="textRegular" className={classes.description}>
@@ -120,6 +144,7 @@ export default function ErrorLayout({
               title={systemError.title}
               xpathConfig={{ titleBlock: 'systemError.title' }}
               size="small"
+              iconsComponent={iconsComponent}
               message={(
                 <SystemErrorDescription
                   fields={systemError.fields}
@@ -132,6 +157,7 @@ export default function ErrorLayout({
               status="warning"
               title={supportEmail.title}
               size="small"
+              iconsComponent={iconsComponent}
               message={(
                 <EmailSupportError
                   description={supportEmail.description}
@@ -153,19 +179,30 @@ export default function ErrorLayout({
                 {reloadButtonCaption}
               </Button>
               {!hideNavigation && (
-              <InlineButton
-                size="large"
-                leftIcon={<ArrowLeftIcon />}
-                to={backLinkPath}
-                component={navLinkComponent}
-                classes={{ link: classes.link }}
-              >
-                {backLinkTitle}
-              </InlineButton>
+                buttonVariant ? (
+                  <Button
+                    onClick={handleBackLinkClick}
+                    className={classes.button}
+                    size="large"
+                    variant={buttonVariant}
+                  >
+                    {backLinkTitle}
+                  </Button>
+                ) : (
+                  <InlineButton
+                    size="large"
+                    leftIcon={<ArrowLeftIcon />}
+                    to={backLinkPath}
+                    component={navLinkComponent}
+                    classes={{ link: classes.link }}
+                  >
+                    {backLinkTitle}
+                  </InlineButton>
+                )
               )}
             </>
           ) : (
-            <Button onClick={handleBackLinkClick} className={classes.button} size="large">
+            <Button onClick={handleBackLinkClick} className={classes.button} size="large" variant={buttonVariant}>
               {backLinkTitle}
             </Button>
           )}

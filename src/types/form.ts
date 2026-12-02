@@ -8,6 +8,7 @@ export type FormI18n = {
 
 export type FormInstance = Formio & {
   checkValidity(data: never, dirty?: boolean, row?: number, silentCheck?: boolean): boolean;
+  submit(): Promise<{ data: Record<string, unknown> }>;
   data: never;
   pristine: boolean;
   setPristine(pristine: boolean): void;

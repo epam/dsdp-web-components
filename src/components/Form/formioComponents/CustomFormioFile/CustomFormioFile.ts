@@ -38,16 +38,6 @@ type FileInfo = {
 
 const FileComponent = Components.components.file;
 
-function download(uri: string, name: string, type: string) {
-  const link = document.createElement('a');
-  link.download = name;
-  link.href = uri;
-  link.type = type;
-  document.body.appendChild(link);
-  link.click();
-  document.body.removeChild(link);
-}
-
 class CustomFile extends FileComponent {
   static readonly editForm = settingsForm;
 
@@ -128,6 +118,9 @@ class CustomFile extends FileComponent {
       fileUpload.message = this.t('Starting upload.');
       this.redraw();
 
+      const { imageMaxWidth, imageMaxHeight, compressionQuality } = this.component;
+      const compressionOptions = { imageMaxWidth, imageMaxHeight, compressionQuality };
+
       // eslint-disable-next-line consistent-return
       return (chain as Promise<unknown>).then(() => this.createFileUploadPromise(
         fileService,
@@ -144,6 +137,7 @@ class CustomFile extends FileComponent {
           url,
           fileKey,
         },
+        compressionOptions,
       ));
     }
   }
@@ -271,6 +265,7 @@ class CustomFile extends FileComponent {
     groupResourceId: string | null,
     fileUpload: FileStatus,
     uploadDetails: UploadDetails,
+    compressionOptions: { imageMaxWidth?: number; imageMaxHeight?: number; compressionQuality?: number } = {},
   ): Promise<unknown> {
     const {
       file,
@@ -280,9 +275,7 @@ class CustomFile extends FileComponent {
       url,
       fileKey,
     } = uploadDetails;
-    const fileIds = this.getValue().map(({ data }: { data: { id: string } }) => data?.id || Math.random()
-      .toString(36).substring(2, 15));
-
+    const fileIds = this.getValue().map(({ data }: { data: { id: string } }) => data?.id || crypto.randomUUID());
     const filePromise = fileService.uploadFile(
       storage,
       processedFile || file,
@@ -308,6 +301,8 @@ class CustomFile extends FileComponent {
       // Abort upload callback
       // eslint-disable-next-line no-return-assign
       (abort: unknown) => this.abortUpload = abort,
+      compressionOptions,
+      this.component.applicationId,
     ).then((fileInfo: { originalName: string }) => {
       const index = this.statuses.indexOf(fileUpload);
       if (index !== -1) {
@@ -417,6 +412,10 @@ class CustomFile extends FileComponent {
 
   // eslint-disable-next-line consistent-return, @typescript-eslint/no-explicit-any
   getFile(fileInfo: any) {
+    if (this.options?.disableFileDownload) {
+      // eslint-disable-next-line no-alert
+      return alert('Preview is unavailable in Form Preview mode');
+    }
     const { options = {} } = this.component;
     const { fileService } = this;
     if (!fileService) {
@@ -432,7 +431,7 @@ class CustomFile extends FileComponent {
       if (file) {
         // NEXT LINES ARE DIFFERENT FROM FORM.IO SOURCE
         // if (['base64', 'indexeddb'].includes(file.storage)) {
-        download(
+        this.download(
           fileInfo.url,
           fileInfo.originalName || fileInfo.name || fileInfo?.data?.name,
           fileInfo.type || fileInfo?.data?.type,
@@ -524,6 +523,30 @@ class CustomFile extends FileComponent {
   validateMaxTotalSize(files: Array<{ size: number }>, pattern: string): boolean {
     const filesTotal: number = files?.reduce((total, { size }) => total + size, 0) ?? 0;
     return this.totalDataValueSize + filesTotal - 0.1 <= this.translateScalars(pattern);
+  }
+
+  private download(uri: string, name: string, type: string) {
+    const link = document.createElement('a');
+    // File urls can be relative (e.g. stored submission data pointing at "/files/x"),
+    // and `new URL()` throws on those without a base — fall back to the current origin.
+    const parsedUri = new URL(uri, window.location.origin);
+    if (this.component.previewEnabled) {
+      // The `download` attribute forces a save-as for same-origin urls regardless
+      // of the response's Content-Disposition, so it must stay unset here —
+      // otherwise the browser downloads the file instead of opening it inline.
+      parsedUri.searchParams.set('disposition', 'inline');
+      link.target = '_blank';
+    } else {
+      link.download = name;
+      parsedUri.searchParams.set('disposition', 'attachment');
+    }
+
+    link.href = parsedUri.toString();
+
+    link.type = type;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
   }
 }
 

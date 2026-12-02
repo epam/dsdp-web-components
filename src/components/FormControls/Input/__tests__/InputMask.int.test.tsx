@@ -16,7 +16,7 @@ vi.mock('react-input-mask', () => ({
   },
 }));
 
-vi.mock('#web-components/components/Form/constants', () => ({
+vi.mock('#web-components/components/Form/inputConstants', () => ({
   __esModule: true,
   DEFAULT_INPUT_MASK_PLACEHOLDER_CHAR: '_',
   MASK_REGEXP_CHARS: /[9aA]/g,

@@ -8,12 +8,13 @@ import { debounce } from 'lodash';
 import {
   Box, InputAdornment, makeStyles,
 } from '@material-ui/core';
+import { Trans } from 'react-i18next';
 import { ClassNameMap } from '@material-ui/core/styles/withStyles';
 import { CircleNotchIcon } from '@phosphor-icons/react';
 import clsx from 'clsx';
+import CloseIcon from '@material-ui/icons/Close';
 import Input from '#web-components/components/FormControls/Input';
 import { SearchIcon } from '#web-components/components/Icons';
-import CloseIcon from '@material-ui/icons/Close';
 import IconButton from '#web-components/components/IconButton';
 import Button, { ButtonVariants } from '#web-components/components/Button';
 import styles from './SearchInput.styles';
@@ -29,6 +30,7 @@ const useStyles = makeStyles(styles, { name: 'SearchInput' });
 
 export type GroupedData = {
   groupName: string,
+  groupKey?: string,
   items: Array<{
     label: string,
     value: string,
@@ -40,12 +42,13 @@ export interface SearchInputProps {
   label?: string,
   placeholder: string,
   disableSearchIcon?: boolean,
+  searchIcon?: React.ReactElement,
   clearIcon?: boolean,
   className?: string,
   value?: string,
   dropdown?: boolean,
   dropdownOptions?: Array<GroupedData>,
-  onSearchItemClick?: (itemValue: string, groupName: string) => void,
+  onSearchItemClick?: (itemValue: string, groupName: string, groupKey?: string) => void,
   isLoading?: boolean,
   onDropdownClose?: () => void,
   isError?: boolean,
@@ -55,10 +58,12 @@ export interface SearchInputProps {
   errorRetryLabel?: string,
   classes?: Partial<ClassNameMap<keyof ReturnType<typeof styles>>>,
   errorIcon?: React.ReactElement,
+  doNotClearOnBlur?: boolean,
+  popperAnchorEl?: React.RefObject<HTMLElement>,
 }
 
 export default function SearchInput({
-  label, placeholder, onSearch, disableSearchIcon, clearIcon, className, dropdownOptions, dropdown,
+  label, placeholder, onSearch, disableSearchIcon, searchIcon, clearIcon, className, dropdownOptions, dropdown,
   value, onSearchItemClick,
   isLoading,
   onDropdownClose,
@@ -69,6 +74,8 @@ export default function SearchInput({
   errorRetryLabel,
   classes: customClasses,
   errorIcon,
+  doNotClearOnBlur,
+  popperAnchorEl,
 }: Readonly<SearchInputProps>) {
   const classes = useStyles({ classes: customClasses });
   const [search, setSearch] = useState('');
@@ -93,9 +100,9 @@ export default function SearchInput({
     setSearch(value || '');
   }, [value]);
 
-  const handleItemClick = useCallback((itemValue: string, groupName: string) => () => {
+  const handleItemClick = useCallback((itemValue: string, groupName: string, groupKey?: string) => () => {
     if (onSearchItemClick) {
-      onSearchItemClick(itemValue, groupName);
+      onSearchItemClick(itemValue, groupName, groupKey);
     }
   }, [onSearchItemClick]);
 
@@ -103,8 +110,10 @@ export default function SearchInput({
     if (onDropdownClose) {
       onDropdownClose();
     }
-    setSearch('');
-  }, [onDropdownClose]);
+    if (!doNotClearOnBlur) {
+      setSearch('');
+    }
+  }, [onDropdownClose, doNotClearOnBlur]);
 
   return (
     <>
@@ -121,7 +130,7 @@ export default function SearchInput({
         InputProps={{
           startAdornment: (
             <InputAdornment position="start">
-              {!disableSearchIcon && <SearchIcon />}
+              {!disableSearchIcon && (searchIcon || <SearchIcon />)}
             </InputAdornment>
           ),
           endAdornment: (
@@ -139,7 +148,7 @@ export default function SearchInput({
           <Popper
             open={Boolean(search && (dropdownOptions.length || isError))}
             onClose={handleDropdownClose}
-            anchorEl={searchInputRef}
+            anchorEl={popperAnchorEl || searchInputRef}
             placement="bottom-start"
             fullWidth
             offsetTop={1}
@@ -150,10 +159,10 @@ export default function SearchInput({
               <Box className={classes.errorContainer}>
                 {errorIcon && <Box>{errorIcon}</Box>}
                 <Typography className={classes.errorTitle} variant="accentBig">
-                  {errorTitle}
+                  <Trans components={{ br: <br /> }}>{errorTitle}</Trans>
                 </Typography>
                 <Typography className={classes.errorDescription} variant="textRegular">
-                  {errorDescription}
+                  <Trans components={{ br: <br /> }}>{errorDescription}</Trans>
                 </Typography>
                 {onRetry && (
                   <Button variant={ButtonVariants.primary} onClick={onRetry}>
@@ -180,7 +189,7 @@ export default function SearchInput({
                             className={classes.searchItem}
                             // eslint-disable-next-line react/no-array-index-key
                             key={`${item.value}${index}`}
-                            onClick={handleItemClick(item.value, group.groupName)}
+                            onClick={handleItemClick(item.value, group.groupName, group.groupKey)}
                           >
                             {item.label}
                           </MenuItem>

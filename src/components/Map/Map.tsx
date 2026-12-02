@@ -3,7 +3,7 @@ import React, {
 } from 'react';
 import get from 'lodash/get';
 import { makeStyles } from '@material-ui/core';
-import {
+import L, {
   circle,
   circleMarker,
   control,
@@ -19,7 +19,7 @@ import {
   Util,
   Marker,
   Circle,
-  markerClusterGroup, PopupEvent,
+  PopupEvent,
 } from 'leaflet';
 import { Observable } from 'rxjs';
 import { AjaxResponse } from 'rxjs/ajax';
@@ -239,7 +239,8 @@ const MapComponent: React.FC<MapProps> = (props: MapProps) => {
     });
     // eslint-disable-next-line no-underscore-dangle
     // mapInstance._layersMaxZoom = 19;
-    const markerClusters = markerClusterGroup({});
+    // Read from the default export: plugins extend it, so a named import is undefined in production builds
+    const markerClusters = L.markerClusterGroup({});
     const overlayMapConfig = overlayConfigList.reduce((result, current) => {
       return {
         ...result,

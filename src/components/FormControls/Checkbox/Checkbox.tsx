@@ -48,7 +48,7 @@ export class Checkbox extends Component<Props> {
     return (
       <>
         <FormControlLabel
-          className={clsx(classes.label, required && 'field-required')}
+          className={clsx(classes.label, required && 'field-required', error && classes.error)}
           control={(
             <MuiCheckbox
               id={id}

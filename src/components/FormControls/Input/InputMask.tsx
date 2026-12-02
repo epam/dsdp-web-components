@@ -1,6 +1,6 @@
 import React from 'react';
 import IMaskInput from 'react-input-mask';
-import { DEFAULT_INPUT_MASK_PLACEHOLDER_CHAR, MASK_REGEXP_CHARS } from '#web-components/components/Form/constants';
+import { DEFAULT_INPUT_MASK_PLACEHOLDER_CHAR, MASK_REGEXP_CHARS } from '#web-components/components/Form/inputConstants';
 import { isArray } from 'lodash';
 
 interface InputMaskProps {

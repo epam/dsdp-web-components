@@ -5,6 +5,7 @@ const styles = ({
   spacing,
   flags,
   breakpoints,
+  borders,
 }: Theme) => createStyles({
   root: {
     position: 'relative',
@@ -33,6 +34,7 @@ const styles = ({
   titleWrapper: {
     display: 'flex',
     alignItems: 'center',
+    flexWrap: 'wrap',
     columnGap: spacing(2),
     rowGap: spacing(1),
     [breakpoints.down('tabletL')]: {
@@ -40,8 +42,19 @@ const styles = ({
       alignItems: 'flex-start',
     },
   },
+  dateTime: {
+    color: colors.pageElements.notificationCard.dateTime,
+    textAlign: 'right',
+  },
   messageWrapper: {
     marginTop: spacing(1),
+  },
+  actionsWrapper: {
+    display: 'flex',
+    alignItems: 'center',
+    flexWrap: 'wrap',
+    gap: spacing(2),
+    marginTop: spacing(2),
   },
   btnWrapper: {
     alignSelf: 'flex-end',
@@ -77,7 +90,28 @@ const styles = ({
     backgroundColor: colors.pageElements.indicator.fill,
     borderRadius: colors.pageElements.indicator.corner,
     padding: `${spacing(0.5)}px ${spacing(2)}px`,
-    textTransform: 'uppercase',
+    textTransform: 'capitalize',
+  },
+  statusLabel: {
+    display: 'inline-flex',
+    alignItems: 'center',
+    gap: spacing(1),
+    borderRadius: colors.pageElements.indicator.corner,
+    padding: `${spacing(0.5)}px ${spacing(2)}px`,
+    textTransform: 'capitalize',
+  },
+  statusIcon: {
+    flexShrink: 0,
+  },
+  statusCompleted: {
+    color: colors.pageElements.indicator.text,
+    backgroundColor: colors.additional.green600,
+    borderRadius: borders.radius3,
+  },
+  statusPending: {
+    color: colors.pageElements.indicator.text,
+    backgroundColor: colors.additional.royalBlue400,
+    borderRadius: borders.radius3,
   },
   message: {
     marginTop: spacing(2),

@@ -1,10 +1,15 @@
+interface I18nValue {
+  key: string;
+  params?: Record<string, unknown>;
+}
+
 export interface ErrorInfo {
-  message?: string;
+  message?: string | I18nValue;
   componentProps?: {
-    title?: string;
-    description?: string;
+    title?: string | I18nValue;
+    description?: string | I18nValue;
     backLink?: string;
-    backLinkTitle?: string;
+    backLinkTitle?: string | I18nValue;
     hasRefreshBtn?: boolean;
     hideNavigation?: boolean;
   };

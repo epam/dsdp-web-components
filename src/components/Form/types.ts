@@ -198,6 +198,7 @@ export interface FileComponent extends CommonComponentFields {
   options?: Record<string, unknown>;
   url: string;
   resourceValidation?: string;
+  applicationId?: string;
 }
 
 export interface MapComponent extends CommonComponentFields {
@@ -319,6 +320,8 @@ export interface Form {
   type?: FormType;
   roles?: string[],
   showOnCardList?: boolean,
+  icon?: string,
+  description?: string,
   tags?: [];
   owner?: string;
   components: Array<FormComponent>;

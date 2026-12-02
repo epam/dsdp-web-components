@@ -14,6 +14,8 @@ export interface DropdownMenuProps {
   triggerElement: React.ReactNode;
   placement?: PopperPlacementType,
   classes?: string;
+  popperClassName?: string;
+  fullWidth?: boolean;
   xpath?: string;
   iconElement?: React.ReactElement | undefined;
   hideIcon?: boolean;
@@ -26,6 +28,8 @@ export default function DropdownMenu({
   children,
   triggerElement,
   classes: propClasses,
+  popperClassName,
+  fullWidth,
   placement = 'bottom-end',
   xpath,
   hideIcon,
@@ -60,6 +64,7 @@ export default function DropdownMenu({
         disableRipple
         ref={anchorEl}
         onClick={handleClick}
+        aria-expanded={open}
         className={clsx(propClasses)}
       >
         <>
@@ -76,7 +81,8 @@ export default function DropdownMenu({
         onClose={setOpen}
         anchorEl={anchorEl}
         placement={placement}
-        className={classes.popper}
+        fullWidth={fullWidth}
+        className={clsx(classes.popper, popperClassName)}
       >
         {/* eslint-disable-next-line jsx-a11y/no-static-element-interactions, jsx-a11y/click-events-have-key-events */}
         <div onClick={handleMenuItemClick}>

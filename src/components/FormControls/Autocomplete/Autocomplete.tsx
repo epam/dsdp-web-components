@@ -79,6 +79,8 @@ export interface AutocompleteProps {
   renderOption?: (option: ItemProps | ItemProps[], state: AutocompleteRenderOptionState) => React.ReactNode,
   open?: boolean;
   bottomSheetOnMobile?: boolean;
+  disableClearable?: boolean;
+  getOptionDisabled?: (option: ItemProps) => boolean;
 }
 
 interface State {
@@ -159,6 +161,8 @@ export default class Autocomplete extends Component<Props, State> {
       renderOption,
       onChange,
       open,
+      disableClearable,
+      getOptionDisabled,
     } = this.props;
     const { isBottomSheetNeeded } = this;
 
@@ -190,6 +194,8 @@ export default class Autocomplete extends Component<Props, State> {
         fullWidth={fullWidth}
         multiple={multiple}
         disabled={disabled}
+        disableClearable={disableClearable}
+        getOptionDisabled={getOptionDisabled}
         options={options}
         getOptionLabel={(option) => option.label || ''}
         value={value}

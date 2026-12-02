@@ -87,10 +87,30 @@ const styles = ({ spacing, colors }: Theme) => createStyles({
     },
   },
   menuItem: {
-    // marginBottom: spacing(3),
   },
   divider: {
     margin: spacing(2),
+  },
+  backToPortalIcon: {
+    marginRight: spacing(1.5),
+    verticalAlign: 'middle',
+  },
+  avatarImage: {
+    width: 24,
+    height: 24,
+    borderRadius: '50%',
+    objectFit: 'cover' as const,
+    display: 'block',
+    flexShrink: 0,
+  },
+  backToPortalButton: {
+    width: '100%',
+    '& > button': {
+      width: '100%',
+      '& > span.MuiButton-label': {
+        backgroundColor: colors.layout.backgroundSecondary,
+      },
+    },
   },
   logoutButton: {
     marginTop: spacing(4),

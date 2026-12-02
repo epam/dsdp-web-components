@@ -77,6 +77,17 @@ const standardLayoutStyles = ({
       maxHeight: '100%',
     },
   },
+  errorBanner: {
+    marginTop: spacing(6),
+    marginBottom: spacing(3),
+    maxWidth: spacing(100),
+    '& [class*="FlashMessage-icon"]': {
+      color: colors.additional.red500,
+      width: spacing(4),
+      height: spacing(4),
+    },
+  },
 });
 
+export type StandardLayoutClassKey = keyof ReturnType<typeof standardLayoutStyles>;
 export default standardLayoutStyles;

@@ -81,22 +81,25 @@ vi.mock('@material-ui/core/RadioGroup', () => {
     __esModule: true,
     default: (props: any) => {
       const { children, onChange } = props;
-      const mapped = React.Children.map(children, (child: any) => {
-        if (!child) return child;
-        const { control } = child.props;
-        if (!control) return null;
-        const { value } = child.props;
-        const disabled = control.props['aria-disabled'];
-        const enhanced = React.cloneElement(control, {
-          onClick: () => {
-            if (!disabled) onChange({ target: { value } });
-          },
-          'aria-checked': control.props['aria-checked'],
-          'aria-disabled': control.props['aria-disabled'],
+      const mapped: any[] = [];
+      const visit = (nodes: any) => {
+        [].concat(nodes || []).forEach((child: any) => {
+          if (!child || typeof child !== 'object') return;
+          if (child.props?.control) {
+            const { control, value: childValue } = child.props;
+            const disabled = control.props['aria-disabled'];
+            mapped.push(React.cloneElement(control, {
+              onClick: () => { if (!disabled) onChange({ target: { value: childValue } }); },
+              'aria-checked': control.props['aria-checked'],
+              'aria-disabled': control.props['aria-disabled'],
+            }));
+          } else if (child.props?.children) {
+            visit(child.props.children);
+          }
         });
-        return enhanced;
-      });
-      return React.createElement('div', {}, mapped);
+      };
+      visit(children);
+      return React.createElement('div', {}, ...mapped);
     },
   };
 });

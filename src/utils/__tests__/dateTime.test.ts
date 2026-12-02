@@ -5,6 +5,8 @@ import { Settings } from 'luxon';
 import {
   formatUTCDateTime,
   formatDateTimeToISO,
+  formatLocalizedDate,
+  formatLocalizedTime,
   createTimeString,
   timeConvert,
   dateTimeFormatter,
@@ -32,6 +34,48 @@ describe('dateTimeUtils', () => {
     it('should respect en locale format', () => {
       Settings.defaultZoneName = 'UTC+2';
       expect(formatUTCDateTime('2021-01-01T00:00:00', 'en')).toEqual('01/1/2021 02:00 AM');
+    });
+  });
+
+  describe('formatLocalizedDate', () => {
+    it('formats a date string with the default format and en locale', () => {
+      expect(formatLocalizedDate('2024-07-15T00:00:00', 'en')).toEqual('July 15, 2024');
+    });
+
+    it('formats a Date instance', () => {
+      expect(formatLocalizedDate(new Date(2024, 6, 15), 'en')).toEqual('July 15, 2024');
+    });
+
+    it('formats with the az locale', () => {
+      expect(formatLocalizedDate('2024-07-15T00:00:00', 'az')).toContain('15');
+    });
+
+    it('falls back to en for an unknown locale', () => {
+      expect(formatLocalizedDate('2024-07-15T00:00:00', 'xx')).toEqual('July 15, 2024');
+    });
+
+    it('supports a custom format string', () => {
+      expect(formatLocalizedDate('2024-07-15T00:00:00', 'en', 'yyyy/MM/dd')).toEqual('2024/07/15');
+    });
+
+    it('returns empty string for falsy or invalid input', () => {
+      expect(formatLocalizedDate('', 'en')).toEqual('');
+      expect(formatLocalizedDate('not-a-date', 'en')).toEqual('');
+    });
+  });
+
+  describe('formatLocalizedTime', () => {
+    it('formats a time with the default format', () => {
+      expect(formatLocalizedTime('2024-07-15T09:05:00', 'en')).toEqual('09:05');
+    });
+
+    it('formats a Date instance with a custom format', () => {
+      expect(formatLocalizedTime(new Date(2024, 6, 15, 18, 30), 'en', 'HH-mm')).toEqual('18-30');
+    });
+
+    it('returns empty string for falsy or invalid input', () => {
+      expect(formatLocalizedTime('', 'en')).toEqual('');
+      expect(formatLocalizedTime('nope', 'az')).toEqual('');
     });
   });
 
